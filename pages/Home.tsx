@@ -76,7 +76,7 @@ const Home: React.FC = () => {
         </div>
         
         {/* Hero Content */}
-        <div className="relative z-10 w-full max-w-[1200px] px-6 pt-28 md:pt-48 pb-12 flex flex-col items-center text-center -translate-y-8 md:-translate-y-20">
+        <div className="relative z-10 w-full max-w-[1200px] px-6 pt-28 md:pt-48 pb-12 flex flex-col items-center text-center -translate-y-10 md:-translate-y-28">
           <div className="w-full max-w-[980px] mb-0">
             <div
               className="relative grid grid-cols-3 p-1.5 rounded-2xl border border-white/20 bg-[#142236]/80 shadow-2xl backdrop-blur-md"
@@ -105,10 +105,10 @@ const Home: React.FC = () => {
               ))}
             </div>
           </div>
-          <h1 className="text-white text-5xl md:text-7xl font-black leading-tight tracking-[-0.033em] mb-8 drop-shadow-2xl">
+          <h1 className="-mt-3 text-white text-5xl md:text-6xl font-black leading-tight tracking-[-0.033em] mb-4 drop-shadow-2xl">
             <span className="drop-shadow-md" style={{ color: '#f28a35' }}>{t(theme.heroTitle)}</span>
           </h1>
-          <p className="text-white text-lg md:text-xl font-medium leading-relaxed max-w-2xl mb-12 drop-shadow-lg text-shadow-sm">
+          <p className="text-white text-lg md:text-lg font-medium leading-relaxed max-w-2xl mb-8 drop-shadow-lg text-shadow-sm">
             {t(theme.heroSubtitle)}
           </p>
           <Link
