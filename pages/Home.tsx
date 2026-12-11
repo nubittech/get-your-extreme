@@ -74,37 +74,40 @@ const Home: React.FC = () => {
           {/* Overlay Gradient */}
           <div className="absolute inset-0 bg-gradient-to-b from-[#101a22]/40 via-[#101a22]/20 to-[#101a22]/70"></div>
         </div>
-        
+
+        {/* Keep the branch selector anchored to the hero, independent of title wrapping. */}
+        <div className="absolute left-1/2 top-[170px] z-20 w-[calc(100%-3rem)] max-w-[980px] -translate-x-1/2 md:top-[270px]">
+          <div
+            className="relative grid grid-cols-3 p-1.5 rounded-2xl border border-white/20 bg-[#142236]/80 shadow-2xl backdrop-blur-md"
+            aria-label={t('Category selector')}
+          >
+            <span
+              className="absolute top-1.5 bottom-1.5 left-1.5 rounded-xl shadow-lg transition-transform duration-300 ease-out"
+              style={{
+                width: 'calc((100% - 0.5rem) / 3)',
+                transform: `translateX(${activeCategoryIndex * 100}%)`,
+                backgroundColor: theme.accent
+              }}
+            ></span>
+            {heroCategoryItems.map((item) => (
+              <button
+                key={item.key}
+                type="button"
+                onClick={() => setActiveCategory(item.key)}
+                className={`relative z-10 h-20 px-2 md:px-4 py-2 rounded-xl flex items-center justify-center gap-2 text-xs md:text-sm font-extrabold tracking-wide leading-tight text-center transition-colors ${
+                  activeCategory === item.key ? 'text-white' : 'text-white/80 hover:text-white'
+                }`}
+              >
+                <span className="material-symbols-outlined text-xl">{item.icon}</span>
+                <span>{t(item.label)}</span>
+              </button>
+            ))}
+          </div>
+        </div>
+
         {/* Hero Content */}
         <div className="relative z-10 w-full max-w-[1200px] px-6 pt-28 md:pt-48 pb-12 flex flex-col items-center text-center -translate-y-10 md:-translate-y-40 2xl:-translate-y-48">
-          <div className="relative -top-9 md:-top-16 w-full max-w-[980px] mb-0">
-            <div
-              className="relative grid grid-cols-3 p-1.5 rounded-2xl border border-white/20 bg-[#142236]/80 shadow-2xl backdrop-blur-md"
-              aria-label={t('Category selector')}
-            >
-              <span
-                className="absolute top-1.5 bottom-1.5 left-1.5 rounded-xl shadow-lg transition-transform duration-300 ease-out"
-                style={{
-                  width: 'calc((100% - 0.5rem) / 3)',
-                  transform: `translateX(${activeCategoryIndex * 100}%)`,
-                  backgroundColor: theme.accent
-                }}
-              ></span>
-              {heroCategoryItems.map((item) => (
-                <button
-                  key={item.key}
-                  type="button"
-                  onClick={() => setActiveCategory(item.key)}
-                  className={`relative z-10 min-h-14 md:min-h-16 px-2 md:px-4 py-2 rounded-xl flex items-center justify-center gap-2 text-xs md:text-sm font-extrabold tracking-wide leading-tight text-center transition-colors ${
-                    activeCategory === item.key ? 'text-white' : 'text-white/80 hover:text-white'
-                  }`}
-                >
-                  <span className="material-symbols-outlined text-xl">{item.icon}</span>
-                  <span>{t(item.label)}</span>
-                </button>
-              ))}
-            </div>
-          </div>
+          <div className="h-20 w-full" aria-hidden="true"></div>
           <h1 className="-mt-3 text-white text-5xl md:text-6xl font-black leading-tight tracking-[-0.033em] mb-4 drop-shadow-2xl">
             <span className="drop-shadow-md" style={{ color: '#f28a35' }}>{t(theme.heroTitle)}</span>
           </h1>
