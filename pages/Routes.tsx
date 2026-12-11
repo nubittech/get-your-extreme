@@ -322,7 +322,7 @@ const RoutesPage: React.FC = () => {
                   {t('Open Pickup In Google Maps')}
                 </a>
                 <a
-                  href="/#booking-form"
+                  href="/events#booking-form"
                   className="inline-flex items-center justify-center rounded-lg border px-5 py-3 text-sm font-bold"
                   style={{ borderColor: theme.accent, color: theme.accent }}
                 >

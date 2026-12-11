@@ -1,6 +1,7 @@
 import React, { useEffect } from 'react';
 import { BrowserRouter, Routes, Route, Navigate, useNavigate } from 'react-router-dom';
 import Home from './pages/Home';
+import Events from './pages/Events';
 import RoutesPage from './pages/Routes';
 import Gallery from './pages/Gallery';
 import Shop from './pages/Shop';
@@ -84,6 +85,7 @@ const App: React.FC = () => {
             {/* Public Routes wrapped in PublicLayout */}
             <Route element={<PublicLayout />}>
               <Route path="/" element={<Home />} />
+              <Route path="/events" element={<Events />} />
               <Route path="/routes" element={<RoutesPage />} />
               <Route path="/gallery" element={<Gallery />} />
               <Route path="/shop" element={<Shop />} />

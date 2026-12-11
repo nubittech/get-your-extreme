@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { useExperience } from '../context/ExperienceContext';
-import EventCalendarPanel from '../components/EventCalendarPanel';
 import { ExperienceCategory, EXPERIENCE_CATEGORY_LABELS } from '../data/experienceThemes';
 import { useLanguage } from '../context/LanguageContext';
 
@@ -111,9 +111,14 @@ const Home: React.FC = () => {
           <p className="text-white text-lg md:text-xl font-medium leading-relaxed max-w-2xl mb-12 drop-shadow-lg text-shadow-sm">
             {t(theme.heroSubtitle)}
           </p>
-          <div id="booking-form" className="w-full max-w-5xl mt-2">
-            <EventCalendarPanel embedded />
-          </div>
+          <Link
+            to="/events"
+            className="inline-flex min-h-14 items-center justify-center gap-3 rounded-xl border border-white/20 bg-[#e87924] px-7 py-4 text-base font-extrabold text-white shadow-2xl transition-all hover:-translate-y-1 hover:bg-[#f28a35] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-white/60"
+          >
+            <span className="material-symbols-outlined text-xl">event_available</span>
+            {t('Events & Dates')}
+            <span className="material-symbols-outlined text-xl">arrow_forward</span>
+          </Link>
         </div>
       </div>
 
@@ -181,9 +186,9 @@ const Home: React.FC = () => {
                 </p>
               </div>
               <div className="pt-4">
-                <a href="#booking-form" className="min-h-14 px-8 py-4 border-2 border-[#e87924] text-[#e87924] font-extrabold text-base rounded-xl hover:bg-[#e87924] hover:text-white transition-all flex items-center gap-2 w-fit">
+                <Link to="/events#booking-form" className="min-h-14 px-8 py-4 border-2 border-[#e87924] text-[#e87924] font-extrabold text-base rounded-xl hover:bg-[#e87924] hover:text-white transition-all flex items-center gap-2 w-fit">
                 {t('Our Story')} <span className="material-symbols-outlined">trending_flat</span>
-                </a>
+                </Link>
               </div>
             </div>
             <div className="flex-1 grid grid-cols-2 gap-4">

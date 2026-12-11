@@ -99,6 +99,7 @@ const translations: Record<Exclude<SiteLanguage, 'en'>, Record<string, string>> 
 };
 
 Object.assign(translations.tr, {
+  'Events & Dates': 'Etkinlik ve Tarihler', 'Choose a date to view upcoming activities and reserve your place.': 'Yaklaşan etkinlikleri görmek ve yerinizi ayırtmak için bir tarih seçin.',
   Program: 'Programı', 'Routes and Maps': 'Rotalar ve Haritalar', Route: 'Rota',
   'Active day:': 'Seçili tarih:', 'Review route details and open expanded briefing in-page before sending a reservation request.': 'Rezervasyon talebi göndermeden önce rota ayrıntılarını ve kapsamlı bilgilendirmeyi inceleyin.',
   'Category selector': 'Kategori seçimi', 'Thanks. We saved your email for route updates.': 'Teşekkürler. Rota güncellemeleri için e-posta adresinizi kaydettik.',
@@ -137,6 +138,14 @@ Object.assign(translations.tr, {
   'Water Gallery': 'Su Galerisi', 'Group Coast Paddle': 'Sahil Grup Kürek Seansı', 'Duden Scenic Session': 'Düden Manzara Seansı',
   'Waterfall SUP Experience': 'Şelalede SUP Deneyimi', 'SUP Equipment Showcase': 'SUP Ekipmanları', 'Antalya Coast Group Paddle': 'Antalya Sahili Grup Kürek Seansı',
   'Sunset SUP Social': 'Gün Batımı SUP Buluşması', 'Ski Group Warmup': 'Grup Kayak Isınması', 'Slope Coaching': 'Pist Eğitimi', 'Winter Program Day': 'Kış Programı', 'Mountain Team Event': 'Dağ Ekip Etkinliği'
+});
+
+Object.assign(translations.uk, {
+  'Events & Dates': 'Події та дати', 'Choose a date to view upcoming activities and reserve your place.': 'Оберіть дату, щоб переглянути майбутні заходи та забронювати місце.'
+});
+
+Object.assign(translations.ru, {
+  'Events & Dates': 'События и даты', 'Choose a date to view upcoming activities and reserve your place.': 'Выберите дату, чтобы посмотреть предстоящие мероприятия и забронировать место.'
 });
 
 Object.assign(translations.uk, {

@@ -31,10 +31,11 @@ const PublicLayout: React.FC = () => {
           </Link>
 
           {/* Desktop Nav */}
-          <div className="hidden xl:flex flex-1 justify-end gap-5 items-center pr-4 xl:pr-8 pointer-events-auto">
+          <div className="hidden 2xl:flex flex-1 justify-end gap-4 items-center pr-4 2xl:pr-8 pointer-events-auto">
             <nav className="flex items-center gap-2">
               <Link to="/" className={`min-h-12 px-4 rounded-xl border inline-flex items-center text-base font-bold shadow-md transition-all hover:-translate-y-0.5 ${isActive('/') ? 'border-[#f28a35] text-white' : 'border-white/15 bg-[#142236]/80 text-white/90 hover:border-[#276749] hover:bg-[#276749]'}`} style={isActive('/') ? { backgroundColor: '#e87924' } : undefined}>{t('Home')}</Link>
               <Link to="/routes" className={`min-h-12 px-4 rounded-xl border inline-flex items-center text-base font-bold shadow-md transition-all hover:-translate-y-0.5 ${isActive('/routes') ? 'border-[#f28a35] text-white' : 'border-white/15 bg-[#142236]/80 text-white/90 hover:border-[#276749] hover:bg-[#276749]'}`} style={isActive('/routes') ? { backgroundColor: '#e87924' } : undefined}>{t('Routes')}</Link>
+              <Link to="/events" className={`min-h-12 px-4 rounded-xl border inline-flex items-center text-base font-bold shadow-md transition-all hover:-translate-y-0.5 ${isActive('/events') ? 'border-[#f28a35] text-white' : 'border-white/15 bg-[#142236]/80 text-white/90 hover:border-[#276749] hover:bg-[#276749]'}`} style={isActive('/events') ? { backgroundColor: '#e87924' } : undefined}>{t('Events & Dates')}</Link>
               <Link to="/gallery" className={`min-h-12 px-4 rounded-xl border inline-flex items-center text-base font-bold shadow-md transition-all hover:-translate-y-0.5 ${isActive('/gallery') ? 'border-[#f28a35] text-white' : 'border-white/15 bg-[#142236]/80 text-white/90 hover:border-[#276749] hover:bg-[#276749]'}`} style={isActive('/gallery') ? { backgroundColor: '#e87924' } : undefined}>{t('Gallery')}</Link>
               <Link to="/shop" className={`min-h-12 px-4 rounded-xl border inline-flex items-center text-base font-bold shadow-md transition-all hover:-translate-y-0.5 ${isActive('/shop') ? 'border-[#f28a35] text-white' : 'border-white/15 bg-[#142236]/80 text-white/90 hover:border-[#276749] hover:bg-[#276749]'}`} style={isActive('/shop') ? { backgroundColor: '#e87924' } : undefined}>{t('Shop')}</Link>
               {profile?.role === 'admin' && (
@@ -64,7 +65,7 @@ const PublicLayout: React.FC = () => {
               </button>
             )}
             <a
-              href="/#booking-form"
+              href="/events#booking-form"
               className="flex min-h-12 min-w-[176px] items-center justify-center rounded-xl border border-white/15 px-5 py-2.5 text-white text-base font-bold shadow-lg transition-all hover:-translate-y-0.5 hover:brightness-110"
               style={{ backgroundColor: '#e87924' }}
             >
@@ -82,7 +83,7 @@ const PublicLayout: React.FC = () => {
           </div>
 
           {/* Mobile Menu Button */}
-          <div className="xl:hidden mt-1 ml-auto flex items-center gap-2 text-white pointer-events-auto">
+          <div className="2xl:hidden mt-1 ml-auto flex items-center gap-2 text-white pointer-events-auto">
             <div className="flex items-center gap-0.5 rounded-xl border border-white/20 bg-[#142236]/90 p-1 shadow-lg" role="group" aria-label={t('Choose language')}>
               {languageOptions.map((option) => (
                 <button key={option.code} type="button" onClick={() => setLanguage(option.code)} aria-pressed={language === option.code}
@@ -100,9 +101,10 @@ const PublicLayout: React.FC = () => {
 
         {/* Mobile Nav */}
         {isMenuOpen && (
-           <div className="xl:hidden absolute top-full left-0 w-full bg-[#101a22]/95 backdrop-blur-sm p-4 flex flex-col gap-2 shadow-xl pointer-events-auto">
+           <div className="2xl:hidden absolute top-full left-0 w-full bg-[#101a22]/95 backdrop-blur-sm p-4 flex flex-col gap-2 shadow-xl pointer-events-auto">
               <Link to="/" onClick={() => setIsMenuOpen(false)} className={`min-h-12 flex items-center px-4 rounded-xl border text-base font-bold ${isActive('/') ? 'border-[#f28a35] text-white' : 'border-white/15 bg-[#142236]/80 text-white/90'}`} style={isActive('/') ? { backgroundColor: '#e87924' } : undefined}>{t('Home')}</Link>
               <Link to="/routes" onClick={() => setIsMenuOpen(false)} className={`min-h-12 flex items-center px-4 rounded-xl border text-base font-bold ${isActive('/routes') ? 'border-[#f28a35] text-white' : 'border-white/15 bg-[#142236]/80 text-white/90'}`} style={isActive('/routes') ? { backgroundColor: '#e87924' } : undefined}>{t('Routes')}</Link>
+              <Link to="/events" onClick={() => setIsMenuOpen(false)} className={`min-h-12 flex items-center px-4 rounded-xl border text-base font-bold ${isActive('/events') ? 'border-[#f28a35] text-white' : 'border-white/15 bg-[#142236]/80 text-white/90'}`} style={isActive('/events') ? { backgroundColor: '#e87924' } : undefined}>{t('Events & Dates')}</Link>
               <Link to="/gallery" onClick={() => setIsMenuOpen(false)} className={`min-h-12 flex items-center px-4 rounded-xl border text-base font-bold ${isActive('/gallery') ? 'border-[#f28a35] text-white' : 'border-white/15 bg-[#142236]/80 text-white/90'}`} style={isActive('/gallery') ? { backgroundColor: '#e87924' } : undefined}>{t('Gallery')}</Link>
               <Link to="/shop" onClick={() => setIsMenuOpen(false)} className={`min-h-12 flex items-center px-4 rounded-xl border text-base font-bold ${isActive('/shop') ? 'border-[#f28a35] text-white' : 'border-white/15 bg-[#142236]/80 text-white/90'}`} style={isActive('/shop') ? { backgroundColor: '#e87924' } : undefined}>{t('Shop')}</Link>
               {profile?.role === 'admin' && (
@@ -191,7 +193,8 @@ const PublicLayout: React.FC = () => {
                 <ul className="space-y-2 text-white/40 text-sm">
                   <li><Link className="hover:text-[#1183d4] transition-colors" to="/routes">{t('All Activities')}</Link></li>
                   <li><Link className="hover:text-[#1183d4] transition-colors" to="/routes">{t('Popular Routes')}</Link></li>
-                  <li><a className="hover:text-[#1183d4] transition-colors" href="/#booking-form">{t('Reservation Form')}</a></li>
+                  <li><Link className="hover:text-[#e87924] transition-colors" to="/events#booking-form">{t('Reservation Form')}</Link></li>
+                  <li><Link className="hover:text-[#e87924] transition-colors" to="/events">{t('Events & Dates')}</Link></li>
                   <li><Link className="hover:text-[#1183d4] transition-colors" to="/gallery">{t('Gallery')}</Link></li>
                 </ul>
               </div>

@@ -135,7 +135,7 @@ const Gallery: React.FC = () => {
 
       <div className="mt-10 text-center">
         <a
-          href="/#booking-form"
+          href="/events#booking-form"
           className="inline-flex items-center justify-center rounded-lg px-6 py-3 text-sm font-bold text-white"
           style={{ backgroundColor: theme.accent }}
         >
