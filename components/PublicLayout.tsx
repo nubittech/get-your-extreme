@@ -32,13 +32,13 @@ const PublicLayout: React.FC = () => {
 
           {/* Desktop Nav */}
           <div className="hidden xl:flex flex-1 justify-end gap-5 items-center pr-4 xl:pr-8 pointer-events-auto">
-            <nav className="flex items-center gap-3 lg:gap-5">
-              <Link to="/" className={`min-h-11 px-2 inline-flex items-center text-base font-semibold drop-shadow transition-colors ${isActive('/') ? '' : 'text-white/85 hover:text-white'}`} style={isActive('/') ? { color: '#f28a35' } : undefined}>{t('Home')}</Link>
-              <Link to="/routes" className={`min-h-11 px-2 inline-flex items-center text-base font-semibold drop-shadow transition-colors ${isActive('/routes') ? '' : 'text-white/85 hover:text-white'}`} style={isActive('/routes') ? { color: '#f28a35' } : undefined}>{t('Routes')}</Link>
-              <Link to="/gallery" className={`min-h-11 px-2 inline-flex items-center text-base font-semibold drop-shadow transition-colors ${isActive('/gallery') ? '' : 'text-white/85 hover:text-white'}`} style={isActive('/gallery') ? { color: '#f28a35' } : undefined}>{t('Gallery')}</Link>
-              <Link to="/shop" className={`min-h-11 px-2 inline-flex items-center text-base font-semibold drop-shadow transition-colors ${isActive('/shop') ? '' : 'text-white/85 hover:text-white'}`} style={isActive('/shop') ? { color: '#f28a35' } : undefined}>{t('Shop')}</Link>
+            <nav className="flex items-center gap-2">
+              <Link to="/" className={`min-h-12 px-4 rounded-xl border inline-flex items-center text-base font-bold shadow-md transition-all hover:-translate-y-0.5 ${isActive('/') ? 'border-[#f28a35] text-white' : 'border-white/15 bg-[#142236]/80 text-white/90 hover:border-[#276749] hover:bg-[#276749]'}`} style={isActive('/') ? { backgroundColor: '#e87924' } : undefined}>{t('Home')}</Link>
+              <Link to="/routes" className={`min-h-12 px-4 rounded-xl border inline-flex items-center text-base font-bold shadow-md transition-all hover:-translate-y-0.5 ${isActive('/routes') ? 'border-[#f28a35] text-white' : 'border-white/15 bg-[#142236]/80 text-white/90 hover:border-[#276749] hover:bg-[#276749]'}`} style={isActive('/routes') ? { backgroundColor: '#e87924' } : undefined}>{t('Routes')}</Link>
+              <Link to="/gallery" className={`min-h-12 px-4 rounded-xl border inline-flex items-center text-base font-bold shadow-md transition-all hover:-translate-y-0.5 ${isActive('/gallery') ? 'border-[#f28a35] text-white' : 'border-white/15 bg-[#142236]/80 text-white/90 hover:border-[#276749] hover:bg-[#276749]'}`} style={isActive('/gallery') ? { backgroundColor: '#e87924' } : undefined}>{t('Gallery')}</Link>
+              <Link to="/shop" className={`min-h-12 px-4 rounded-xl border inline-flex items-center text-base font-bold shadow-md transition-all hover:-translate-y-0.5 ${isActive('/shop') ? 'border-[#f28a35] text-white' : 'border-white/15 bg-[#142236]/80 text-white/90 hover:border-[#276749] hover:bg-[#276749]'}`} style={isActive('/shop') ? { backgroundColor: '#e87924' } : undefined}>{t('Shop')}</Link>
               {profile?.role === 'admin' && (
-                <Link to="/admin" className={`min-h-11 px-2 inline-flex items-center text-base font-semibold drop-shadow transition-colors ${isActive('/admin') ? '' : 'text-white/85 hover:text-white'}`} style={isActive('/admin') ? { color: '#f28a35' } : undefined}>{t('Admin')}</Link>
+                <Link to="/admin" className={`min-h-12 px-4 rounded-xl border inline-flex items-center text-base font-bold shadow-md transition-all hover:-translate-y-0.5 ${isActive('/admin') ? 'border-[#f28a35] text-white' : 'border-white/15 bg-[#142236]/80 text-white/90 hover:border-[#276749] hover:bg-[#276749]'}`} style={isActive('/admin') ? { backgroundColor: '#e87924' } : undefined}>{t('Admin')}</Link>
               )}
             </nav>
             {user ? (
@@ -101,12 +101,12 @@ const PublicLayout: React.FC = () => {
         {/* Mobile Nav */}
         {isMenuOpen && (
            <div className="xl:hidden absolute top-full left-0 w-full bg-[#101a22]/95 backdrop-blur-sm p-4 flex flex-col gap-2 shadow-xl pointer-events-auto">
-              <Link to="/" onClick={() => setIsMenuOpen(false)} className={`min-h-11 flex items-center px-3 rounded-lg text-base font-semibold ${isActive('/') ? 'bg-white/10' : 'text-white/85'}`} style={isActive('/') ? { color: '#f28a35' } : undefined}>{t('Home')}</Link>
-              <Link to="/routes" onClick={() => setIsMenuOpen(false)} className={`min-h-11 flex items-center px-3 rounded-lg text-base font-semibold ${isActive('/routes') ? 'bg-white/10' : 'text-white/85'}`} style={isActive('/routes') ? { color: '#f28a35' } : undefined}>{t('Routes')}</Link>
-              <Link to="/gallery" onClick={() => setIsMenuOpen(false)} className={`min-h-11 flex items-center px-3 rounded-lg text-base font-semibold ${isActive('/gallery') ? 'bg-white/10' : 'text-white/85'}`} style={isActive('/gallery') ? { color: '#f28a35' } : undefined}>{t('Gallery')}</Link>
-              <Link to="/shop" onClick={() => setIsMenuOpen(false)} className={`min-h-11 flex items-center px-3 rounded-lg text-base font-semibold ${isActive('/shop') ? 'bg-white/10' : 'text-white/85'}`} style={isActive('/shop') ? { color: '#f28a35' } : undefined}>{t('Shop')}</Link>
+              <Link to="/" onClick={() => setIsMenuOpen(false)} className={`min-h-12 flex items-center px-4 rounded-xl border text-base font-bold ${isActive('/') ? 'border-[#f28a35] text-white' : 'border-white/15 bg-[#142236]/80 text-white/90'}`} style={isActive('/') ? { backgroundColor: '#e87924' } : undefined}>{t('Home')}</Link>
+              <Link to="/routes" onClick={() => setIsMenuOpen(false)} className={`min-h-12 flex items-center px-4 rounded-xl border text-base font-bold ${isActive('/routes') ? 'border-[#f28a35] text-white' : 'border-white/15 bg-[#142236]/80 text-white/90'}`} style={isActive('/routes') ? { backgroundColor: '#e87924' } : undefined}>{t('Routes')}</Link>
+              <Link to="/gallery" onClick={() => setIsMenuOpen(false)} className={`min-h-12 flex items-center px-4 rounded-xl border text-base font-bold ${isActive('/gallery') ? 'border-[#f28a35] text-white' : 'border-white/15 bg-[#142236]/80 text-white/90'}`} style={isActive('/gallery') ? { backgroundColor: '#e87924' } : undefined}>{t('Gallery')}</Link>
+              <Link to="/shop" onClick={() => setIsMenuOpen(false)} className={`min-h-12 flex items-center px-4 rounded-xl border text-base font-bold ${isActive('/shop') ? 'border-[#f28a35] text-white' : 'border-white/15 bg-[#142236]/80 text-white/90'}`} style={isActive('/shop') ? { backgroundColor: '#e87924' } : undefined}>{t('Shop')}</Link>
               {profile?.role === 'admin' && (
-                <Link to="/admin" onClick={() => setIsMenuOpen(false)} className={`min-h-11 flex items-center px-3 rounded-lg text-base font-semibold ${isActive('/admin') ? 'bg-white/10' : 'text-white/85'}`} style={isActive('/admin') ? { color: '#f28a35' } : undefined}>{t('Admin')}</Link>
+                <Link to="/admin" onClick={() => setIsMenuOpen(false)} className={`min-h-12 flex items-center px-4 rounded-xl border text-base font-bold ${isActive('/admin') ? 'border-[#f28a35] text-white' : 'border-white/15 bg-[#142236]/80 text-white/90'}`} style={isActive('/admin') ? { backgroundColor: '#e87924' } : undefined}>{t('Admin')}</Link>
               )}
               {!user ? (
                 <button
