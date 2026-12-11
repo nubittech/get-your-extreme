@@ -76,7 +76,7 @@ const Home: React.FC = () => {
         </div>
 
         {/* Keep the branch selector anchored to the hero, independent of title wrapping. */}
-        <div className="absolute left-1/2 top-[170px] z-20 w-[calc(100%-3rem)] max-w-[980px] -translate-x-1/2 md:top-[270px]">
+        <div className="absolute left-1/2 top-24 z-20 w-[calc(100%-3rem)] max-w-[980px] -translate-x-1/2">
           <div
             className="relative grid grid-cols-3 p-1.5 rounded-2xl border border-white/20 bg-[#142236]/80 shadow-2xl backdrop-blur-md"
             aria-label={t('Category selector')}
@@ -106,12 +106,13 @@ const Home: React.FC = () => {
         </div>
 
         {/* Hero Content */}
-        <div className="relative z-10 w-full max-w-[1200px] px-6 pt-28 md:pt-48 pb-12 flex flex-col items-center text-center -translate-y-10 md:-translate-y-40 2xl:-translate-y-48">
-          <div className="h-20 w-full" aria-hidden="true"></div>
-          <h1 className="-mt-3 text-white text-5xl md:text-6xl font-black leading-tight tracking-[-0.033em] mb-4 drop-shadow-2xl">
-            <span className="drop-shadow-md" style={{ color: '#f28a35' }}>{t(theme.heroTitle)}</span>
-          </h1>
-          <p className="text-white text-lg md:text-lg font-medium leading-relaxed max-w-2xl mb-8 drop-shadow-lg text-shadow-sm">
+        <div className="absolute left-1/2 top-[200px] z-10 flex w-full max-w-[1200px] -translate-x-1/2 flex-col items-center px-6 text-center">
+          <div className="flex min-h-[132px] w-full items-start justify-center md:min-h-[150px]">
+            <h1 className="text-white text-5xl md:text-6xl font-black leading-tight tracking-[-0.033em] mb-4 drop-shadow-2xl">
+              <span className="drop-shadow-md" style={{ color: '#f28a35' }}>{t(theme.heroTitle)}</span>
+            </h1>
+          </div>
+          <p className="min-h-[120px] md:min-h-[96px] text-white text-lg md:text-lg font-medium leading-relaxed max-w-2xl mb-8 drop-shadow-lg text-shadow-sm">
             {t(theme.heroSubtitle)}
           </p>
           <Link
