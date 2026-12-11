@@ -100,6 +100,7 @@ const translations: Record<Exclude<SiteLanguage, 'en'>, Record<string, string>> 
 
 Object.assign(translations.tr, {
   'Events & Dates': 'Etkinlik ve Tarihler', 'Choose a date to view upcoming activities and reserve your place.': 'Yaklaşan etkinlikleri görmek ve yerinizi ayırtmak için bir tarih seçin.',
+  'Water Routes': 'Su Rotaları', 'Land Routes': 'Kara Rotaları', 'High Altitude Routes': 'Yüksek İrtifa Rotaları', 'Route categories': 'Rota kategorileri',
   Program: 'Programı', 'Routes and Maps': 'Rotalar ve Haritalar', Route: 'Rota',
   'Active day:': 'Seçili tarih:', 'Review route details and open expanded briefing in-page before sending a reservation request.': 'Rezervasyon talebi göndermeden önce rota ayrıntılarını ve kapsamlı bilgilendirmeyi inceleyin.',
   'Category selector': 'Kategori seçimi', 'Thanks. We saved your email for route updates.': 'Teşekkürler. Rota güncellemeleri için e-posta adresinizi kaydettik.',
@@ -141,11 +142,13 @@ Object.assign(translations.tr, {
 });
 
 Object.assign(translations.uk, {
-  'Events & Dates': 'Події та дати', 'Choose a date to view upcoming activities and reserve your place.': 'Оберіть дату, щоб переглянути майбутні заходи та забронювати місце.'
+  'Events & Dates': 'Події та дати', 'Choose a date to view upcoming activities and reserve your place.': 'Оберіть дату, щоб переглянути майбутні заходи та забронювати місце.',
+  'Water Routes': 'Водні маршрути', 'Land Routes': 'Наземні маршрути', 'High Altitude Routes': 'Висотні маршрути', 'Route categories': 'Категорії маршрутів'
 });
 
 Object.assign(translations.ru, {
-  'Events & Dates': 'События и даты', 'Choose a date to view upcoming activities and reserve your place.': 'Выберите дату, чтобы посмотреть предстоящие мероприятия и забронировать место.'
+  'Events & Dates': 'События и даты', 'Choose a date to view upcoming activities and reserve your place.': 'Выберите дату, чтобы посмотреть предстоящие мероприятия и забронировать место.',
+  'Water Routes': 'Водные маршруты', 'Land Routes': 'Наземные маршруты', 'High Altitude Routes': 'Высотные маршруты', 'Route categories': 'Категории маршрутов'
 });
 
 Object.assign(translations.uk, {

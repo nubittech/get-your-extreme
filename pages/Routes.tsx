@@ -114,8 +114,14 @@ const routesByCategory: Record<ExperienceCategory, RouteItem[]> = {
   ]
 };
 
+const routeCategories: Array<{ key: ExperienceCategory; label: string; icon: string }> = [
+  { key: 'SUP', label: 'Water Routes', icon: 'water' },
+  { key: 'BIKE', label: 'Land Routes', icon: 'directions_bike' },
+  { key: 'SKI', label: 'High Altitude Routes', icon: 'landscape' }
+];
+
 const RoutesPage: React.FC = () => {
-  const { activeCategory, activeDate, theme } = useExperience();
+  const { activeCategory, activeDate, theme, setActiveCategory } = useExperience();
   const { t } = useLanguage();
   const [selectedRoute, setSelectedRoute] = useState<RouteItem | null>(null);
   const [imageRatios, setImageRatios] = useState<Record<string, number>>({});
@@ -148,6 +154,34 @@ const RoutesPage: React.FC = () => {
             {t('Active day:')} {activeDate}. {t('Review route details and open expanded briefing in-page before sending a reservation request.')}
           </p>
         </div>
+      </div>
+
+      <div className="mb-12 grid grid-cols-1 gap-3 sm:grid-cols-3" role="group" aria-label={t('Route categories')}>
+        {routeCategories.map((category) => {
+          const isSelected = activeCategory === category.key;
+          return (
+            <button
+              key={category.key}
+              type="button"
+              aria-pressed={isSelected}
+              onClick={() => {
+                setSelectedRoute(null);
+                setActiveCategory(category.key);
+              }}
+              className={`flex min-h-16 items-center justify-center gap-3 rounded-2xl border px-5 py-4 text-base font-extrabold shadow-lg transition-all hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#e87924]/35 ${
+                isSelected
+                  ? 'border-[#f28a35] bg-[#e87924] text-white'
+                  : 'border-white/10 bg-[#142236] text-white/85 hover:border-[#276749] hover:bg-[#276749]'
+              }`}
+            >
+              <span className="material-symbols-outlined text-2xl">{category.icon}</span>
+              <span>{t(category.label)}</span>
+              <span className="ml-auto rounded-full bg-black/15 px-2.5 py-1 text-xs font-bold">
+                {routesByCategory[category.key].length}
+              </span>
+            </button>
+          );
+        })}
       </div>
 
       <div className="flex flex-col gap-16">
