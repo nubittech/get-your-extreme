@@ -77,7 +77,7 @@ const Home: React.FC = () => {
         
         {/* Hero Content */}
         <div className="relative z-10 w-full max-w-[1200px] px-6 pt-28 md:pt-48 pb-12 flex flex-col items-center text-center -translate-y-10 md:-translate-y-40 2xl:-translate-y-48">
-          <div className="relative -top-5 md:-top-8 w-full max-w-[980px] mb-0">
+          <div className="relative -top-9 md:-top-16 w-full max-w-[980px] mb-0">
             <div
               className="relative grid grid-cols-3 p-1.5 rounded-2xl border border-white/20 bg-[#142236]/80 shadow-2xl backdrop-blur-md"
               aria-label={t('Category selector')}
