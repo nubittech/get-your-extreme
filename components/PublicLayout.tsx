@@ -4,11 +4,17 @@ import SpecialRequestDrawer from './SpecialRequestDrawer';
 import { useExperience } from '../context/ExperienceContext';
 import { useAuth } from '../context/AuthContext';
 import { MEDIA_ASSETS } from '../data/mediaAssets';
+import { SiteLanguage, useLanguage } from '../context/LanguageContext';
+
+const languageOptions: Array<{ code: SiteLanguage; label: string }> = [
+  { code: 'tr', label: 'TR' }, { code: 'en', label: 'EN' }, { code: 'uk', label: 'УК' }, { code: 'ru', label: 'РУ' }
+];
 
 const PublicLayout: React.FC = () => {
   const location = useLocation();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const { theme } = useExperience();
+  const { language, setLanguage, t } = useLanguage();
   const { user, profile, openAuthModal, signOut } = useAuth();
 
   // Helper to highlight active link
@@ -27,12 +33,12 @@ const PublicLayout: React.FC = () => {
           {/* Desktop Nav */}
           <div className="hidden md:flex flex-1 justify-end gap-8 items-center pr-4 lg:pr-8 xl:pr-12 pointer-events-auto">
             <nav className="flex items-center gap-8">
-              <Link to="/" className={`text-sm font-semibold drop-shadow transition-colors ${isActive('/') ? '' : 'text-white/85 hover:text-white'}`} style={isActive('/') ? { color: theme.accent } : undefined}>Home</Link>
-              <Link to="/routes" className={`text-sm font-semibold drop-shadow transition-colors ${isActive('/routes') ? '' : 'text-white/85 hover:text-white'}`} style={isActive('/routes') ? { color: theme.accent } : undefined}>Routes</Link>
-              <Link to="/gallery" className={`text-sm font-semibold drop-shadow transition-colors ${isActive('/gallery') ? '' : 'text-white/85 hover:text-white'}`} style={isActive('/gallery') ? { color: theme.accent } : undefined}>Gallery</Link>
-              <Link to="/shop" className={`text-sm font-semibold drop-shadow transition-colors ${isActive('/shop') ? '' : 'text-white/85 hover:text-white'}`} style={isActive('/shop') ? { color: theme.accent } : undefined}>Shop</Link>
+              <Link to="/" className={`text-sm font-semibold drop-shadow transition-colors ${isActive('/') ? '' : 'text-white/85 hover:text-white'}`} style={isActive('/') ? { color: theme.accent } : undefined}>{t('Home')}</Link>
+              <Link to="/routes" className={`text-sm font-semibold drop-shadow transition-colors ${isActive('/routes') ? '' : 'text-white/85 hover:text-white'}`} style={isActive('/routes') ? { color: theme.accent } : undefined}>{t('Routes')}</Link>
+              <Link to="/gallery" className={`text-sm font-semibold drop-shadow transition-colors ${isActive('/gallery') ? '' : 'text-white/85 hover:text-white'}`} style={isActive('/gallery') ? { color: theme.accent } : undefined}>{t('Gallery')}</Link>
+              <Link to="/shop" className={`text-sm font-semibold drop-shadow transition-colors ${isActive('/shop') ? '' : 'text-white/85 hover:text-white'}`} style={isActive('/shop') ? { color: theme.accent } : undefined}>{t('Shop')}</Link>
               {profile?.role === 'admin' && (
-                <Link to="/admin" className={`text-sm font-semibold drop-shadow transition-colors ${isActive('/admin') ? '' : 'text-white/85 hover:text-white'}`} style={isActive('/admin') ? { color: theme.accent } : undefined}>Admin</Link>
+                <Link to="/admin" className={`text-sm font-semibold drop-shadow transition-colors ${isActive('/admin') ? '' : 'text-white/85 hover:text-white'}`} style={isActive('/admin') ? { color: theme.accent } : undefined}>{t('Admin')}</Link>
               )}
             </nav>
             {user ? (
@@ -45,7 +51,7 @@ const PublicLayout: React.FC = () => {
                   onClick={() => signOut()}
                   className="rounded-lg border border-white/20 bg-black/35 px-3 py-2 text-xs font-bold text-white hover:bg-black/45"
                 >
-                  Sign Out
+                  {t('Sign Out')}
                 </button>
               </div>
             ) : (
@@ -54,7 +60,7 @@ const PublicLayout: React.FC = () => {
                 onClick={() => openAuthModal('signin')}
                 className="rounded-lg border border-white/20 bg-black/35 px-3 py-2 text-xs font-bold text-white hover:bg-black/45"
               >
-                Sign In
+                {t('Sign In')}
               </button>
             )}
             <a
@@ -62,25 +68,43 @@ const PublicLayout: React.FC = () => {
               className="flex min-w-[160px] items-center justify-center rounded-lg h-10 px-5 text-white text-sm font-bold shadow-lg hover:brightness-110 transition-all"
               style={{ backgroundColor: theme.accent }}
             >
-              Reservation Form
+              {t('Reservation Form')}
             </a>
+            <div className="flex items-center gap-1 rounded-lg border border-white/20 bg-black/35 p-1" role="group" aria-label={t('Choose language')}>
+              {languageOptions.map((option) => (
+                <button key={option.code} type="button" onClick={() => setLanguage(option.code)} aria-pressed={language === option.code}
+                  className={`min-w-9 rounded-md px-2 py-1.5 text-[11px] font-bold transition-colors ${language === option.code ? 'bg-white text-slate-900' : 'text-white/80 hover:text-white'}`}>
+                  {option.label}
+                </button>
+              ))}
+            </div>
           </div>
 
           {/* Mobile Menu Button */}
-          <div className="md:hidden mt-1 ml-auto text-white pointer-events-auto" onClick={() => setIsMenuOpen(!isMenuOpen)}>
-            <span className="material-symbols-outlined cursor-pointer">menu</span>
+          <div className="md:hidden mt-1 ml-auto flex items-center gap-2 text-white pointer-events-auto">
+            <div className="flex items-center gap-0.5 rounded-lg border border-white/20 bg-black/40 p-1" role="group" aria-label={t('Choose language')}>
+              {languageOptions.map((option) => (
+                <button key={option.code} type="button" onClick={() => setLanguage(option.code)} aria-pressed={language === option.code}
+                  className={`rounded px-1.5 py-1 text-[10px] font-bold ${language === option.code ? 'bg-white text-slate-900' : 'text-white/85'}`}>
+                  {option.label}
+                </button>
+              ))}
+            </div>
+            <button type="button" aria-label="Open menu" onClick={() => setIsMenuOpen(!isMenuOpen)}>
+              <span className="material-symbols-outlined cursor-pointer">menu</span>
+            </button>
           </div>
         </div>
 
         {/* Mobile Nav */}
         {isMenuOpen && (
            <div className="md:hidden absolute top-full left-0 w-full bg-[#101a22]/90 backdrop-blur-sm p-4 flex flex-col gap-4 shadow-xl pointer-events-auto">
-              <Link to="/" onClick={() => setIsMenuOpen(false)} className={`text-sm font-medium ${isActive('/') ? '' : 'text-white/85'}`} style={isActive('/') ? { color: theme.accent } : undefined}>Home</Link>
-              <Link to="/routes" onClick={() => setIsMenuOpen(false)} className={`text-sm font-medium ${isActive('/routes') ? '' : 'text-white/85'}`} style={isActive('/routes') ? { color: theme.accent } : undefined}>Routes</Link>
-              <Link to="/gallery" onClick={() => setIsMenuOpen(false)} className={`text-sm font-medium ${isActive('/gallery') ? '' : 'text-white/85'}`} style={isActive('/gallery') ? { color: theme.accent } : undefined}>Gallery</Link>
-              <Link to="/shop" onClick={() => setIsMenuOpen(false)} className={`text-sm font-medium ${isActive('/shop') ? '' : 'text-white/85'}`} style={isActive('/shop') ? { color: theme.accent } : undefined}>Shop</Link>
+              <Link to="/" onClick={() => setIsMenuOpen(false)} className={`text-sm font-medium ${isActive('/') ? '' : 'text-white/85'}`} style={isActive('/') ? { color: theme.accent } : undefined}>{t('Home')}</Link>
+              <Link to="/routes" onClick={() => setIsMenuOpen(false)} className={`text-sm font-medium ${isActive('/routes') ? '' : 'text-white/85'}`} style={isActive('/routes') ? { color: theme.accent } : undefined}>{t('Routes')}</Link>
+              <Link to="/gallery" onClick={() => setIsMenuOpen(false)} className={`text-sm font-medium ${isActive('/gallery') ? '' : 'text-white/85'}`} style={isActive('/gallery') ? { color: theme.accent } : undefined}>{t('Gallery')}</Link>
+              <Link to="/shop" onClick={() => setIsMenuOpen(false)} className={`text-sm font-medium ${isActive('/shop') ? '' : 'text-white/85'}`} style={isActive('/shop') ? { color: theme.accent } : undefined}>{t('Shop')}</Link>
               {profile?.role === 'admin' && (
-                <Link to="/admin" onClick={() => setIsMenuOpen(false)} className={`text-sm font-medium ${isActive('/admin') ? '' : 'text-white/85'}`} style={isActive('/admin') ? { color: theme.accent } : undefined}>Admin</Link>
+                <Link to="/admin" onClick={() => setIsMenuOpen(false)} className={`text-sm font-medium ${isActive('/admin') ? '' : 'text-white/85'}`} style={isActive('/admin') ? { color: theme.accent } : undefined}>{t('Admin')}</Link>
               )}
               {!user ? (
                 <button
@@ -91,7 +115,7 @@ const PublicLayout: React.FC = () => {
                   }}
                   className="rounded-lg border border-white/20 px-3 py-2 text-sm font-semibold text-white/90 text-left"
                 >
-                  Sign In
+                  {t('Sign In')}
                 </button>
               ) : (
                 <button
@@ -102,7 +126,7 @@ const PublicLayout: React.FC = () => {
                   }}
                   className="rounded-lg border border-white/20 px-3 py-2 text-sm font-semibold text-white/90 text-left"
                 >
-                  Sign Out ({profile?.refCode ?? 'No Ref'})
+                  {t('Sign Out')} ({profile?.refCode ?? 'No Ref'})
                 </button>
               )}
            </div>
@@ -124,10 +148,10 @@ const PublicLayout: React.FC = () => {
                 <span className="text-xl font-extrabold tracking-tight">GET YOUR EXTREME</span>
               </div>
               <p className="text-white/40 text-sm">
-                Get Your Extreme is an outdoor equipment and training brand that brings people together with sports such as SUP, Wing Foil, Cycling, Rock and Mountain Climbing, Skiing, and Snowboarding in the unique nature of the Mediterranean.
+                {t('Get Your Extreme is an outdoor equipment and training brand that brings people together with sports such as SUP, Wing Foil, Cycling, Rock and Mountain Climbing, Skiing, and Snowboarding in the unique nature of the Mediterranean.')}
                 <br />
                 <br />
-                Through equipment rental and custom experiences, it aims to offer everyone an enjoyable and unforgettable sports experience in their own way.
+                {t('Through equipment rental and custom experiences, it aims to offer everyone an enjoyable and unforgettable sports experience in their own way.')}
               </p>
               <div className="flex gap-4">
                 <a
@@ -161,28 +185,28 @@ const PublicLayout: React.FC = () => {
             </div>
             <div className="grid grid-cols-2 gap-12">
               <div className="space-y-4">
-                <h5 className="font-bold text-white">Explore</h5>
+                <h5 className="font-bold text-white">{t('Explore')}</h5>
                 <ul className="space-y-2 text-white/40 text-sm">
-                  <li><Link className="hover:text-[#1183d4] transition-colors" to="/routes">All Activities</Link></li>
-                  <li><Link className="hover:text-[#1183d4] transition-colors" to="/routes">Popular Routes</Link></li>
-                  <li><a className="hover:text-[#1183d4] transition-colors" href="/#booking-form">Reservation Form</a></li>
-                  <li><Link className="hover:text-[#1183d4] transition-colors" to="/gallery">Gallery</Link></li>
+                  <li><Link className="hover:text-[#1183d4] transition-colors" to="/routes">{t('All Activities')}</Link></li>
+                  <li><Link className="hover:text-[#1183d4] transition-colors" to="/routes">{t('Popular Routes')}</Link></li>
+                  <li><a className="hover:text-[#1183d4] transition-colors" href="/#booking-form">{t('Reservation Form')}</a></li>
+                  <li><Link className="hover:text-[#1183d4] transition-colors" to="/gallery">{t('Gallery')}</Link></li>
                 </ul>
               </div>
               <div className="space-y-4">
-                <h5 className="font-bold text-white">Support</h5>
+                <h5 className="font-bold text-white">{t('Support')}</h5>
                 <ul className="space-y-2 text-white/40 text-sm">
-                  <li><a className="hover:text-[#1183d4] transition-colors" href="tel:+905461363407">Call Us</a></li>
-                  <li><a className="hover:text-[#1183d4] transition-colors" href="mailto:booking@getyourextreme.com">Email Support</a></li>
+                  <li><a className="hover:text-[#1183d4] transition-colors" href="tel:+905461363407">{t('Call Us')}</a></li>
+                  <li><a className="hover:text-[#1183d4] transition-colors" href="mailto:booking@getyourextreme.com">{t('Email Support')}</a></li>
                   <li><a className="hover:text-[#1183d4] transition-colors" href="https://wa.me/905425550000" target="_blank" rel="noreferrer">WhatsApp</a></li>
                   {profile?.role === 'admin' && (
-                    <li><Link className="hover:text-[#1183d4] transition-colors" to="/admin">Admin Panel</Link></li>
+                    <li><Link className="hover:text-[#1183d4] transition-colors" to="/admin">{t('Admin Panel')}</Link></li>
                   )}
                 </ul>
               </div>
             </div>
             <div className="space-y-4">
-              <h5 className="font-bold text-white">Visit Us</h5>
+              <h5 className="font-bold text-white">{t('Visit Us')}</h5>
               <p className="text-white/40 text-sm flex items-start gap-2 max-w-[200px]">
                 <span className="material-symbols-outlined text-[#1183d4] text-lg">location_on</span>
                 Kışla, 53/1 Sk., 07040 Muratpaşa/Antalya
@@ -215,7 +239,7 @@ const PublicLayout: React.FC = () => {
             />
           </div>
           <div className="mt-4 flex flex-col items-center gap-3 text-white/60 text-xs">
-            <span className="uppercase tracking-[0.25em]">Payment Methods</span>
+            <span className="uppercase tracking-[0.25em]">{t('Payment Methods')}</span>
             <div className="flex flex-wrap items-center justify-center gap-3">
               <img
                 src="/visa.jpeg"

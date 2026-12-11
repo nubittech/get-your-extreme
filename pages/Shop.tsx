@@ -2,6 +2,7 @@ import React from 'react';
 import { useExperience } from '../context/ExperienceContext';
 import { ExperienceCategory } from '../data/experienceThemes';
 import { MEDIA_ASSETS } from '../data/mediaAssets';
+import { useLanguage } from '../context/LanguageContext';
 
 type Product = {
   id: string;
@@ -95,6 +96,7 @@ const productsByCategory: Record<ExperienceCategory, Product[]> = {
 
 const Shop: React.FC = () => {
   const { activeCategory, theme } = useExperience();
+  const { t } = useLanguage();
   const products = productsByCategory[activeCategory];
 
   return (
@@ -110,10 +112,10 @@ const Shop: React.FC = () => {
             >
               <div className="flex flex-col p-8 gap-2">
                 <h1 className="text-white tracking-tight text-[42px] font-black leading-tight">
-                  {theme.label} Gear Catalog
+                  {t(theme.label)} {t('Gear Catalog')}
                 </h1>
                 <p className="text-white/90 text-lg max-w-2xl font-medium">
-                  {theme.shopHeadline}
+                  {t(theme.shopHeadline)}
                 </p>
               </div>
             </div>
@@ -129,15 +131,14 @@ const Shop: React.FC = () => {
               <div className="flex items-center gap-2" style={{ color: theme.accent }}>
                 <span className="material-symbols-outlined font-bold">info</span>
                 <span className="uppercase tracking-widest text-xs font-bold">
-                  Catalog Info
+                  {t('Catalog Info')}
                 </span>
               </div>
               <h2 className="text-slate-900 dark:text-white tracking-tight text-3xl font-black max-w-[800px]">
-                Rentals, Group Packages and Sales Support
+                {t('Rentals, Group Packages and Sales Support')}
               </h2>
               <p className="text-slate-600 dark:text-white/70 text-base font-normal leading-relaxed max-w-[760px]">
-                This catalog follows selected category: {theme.label}. Contact our
-                team for live stock and group pricing.
+                {t('This catalog follows selected category: {category}. Contact our team for live stock and group pricing.', { category: t(theme.label) })}
               </p>
             </div>
             <div className="flex flex-wrap justify-center mt-4 gap-4">
@@ -148,14 +149,14 @@ const Shop: React.FC = () => {
                 className="flex min-w-[220px] items-center justify-center rounded-lg h-12 px-6 text-white text-base font-bold tracking-[0.015em] hover:scale-105 transition-transform"
                 style={{ backgroundColor: theme.accent }}
               >
-                WhatsApp Inquiry
+                {t('WhatsApp Inquiry')}
               </a>
               <a
                 href="tel:+902425550000"
                 className="flex min-w-[220px] items-center justify-center rounded-lg h-12 px-6 border text-base font-bold tracking-[0.015em] transition-colors"
                 style={{ borderColor: theme.accent, color: theme.accent }}
               >
-                Call for Details
+                {t('Call for Details')}
               </a>
             </div>
           </div>
@@ -169,7 +170,7 @@ const Shop: React.FC = () => {
                 className="rounded-full border px-3 py-1 text-xs font-semibold"
                 style={{ borderColor: `${theme.accent}66`, color: theme.accent, backgroundColor: `${theme.accent}10` }}
               >
-                {item.category}
+                {t(item.category)}
               </span>
             ))}
           </div>
@@ -184,16 +185,16 @@ const Shop: React.FC = () => {
               >
                 <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-3">
                   <span className="bg-white text-slate-900 px-3 py-1 rounded-full font-bold text-xs">
-                    {product.category}
+                    {t(product.category)}
                   </span>
                 </div>
               </div>
               <div className="flex flex-col gap-1">
                 <p className="text-slate-900 dark:text-white text-lg font-bold leading-tight">
-                  {product.name}
+                  {t(product.name)}
                 </p>
-                <p className="text-[#9dadb9] text-sm font-medium">{product.summary}</p>
-                <p className="text-sm font-bold mt-2" style={{ color: theme.accent }}>{product.tag}</p>
+                <p className="text-[#9dadb9] text-sm font-medium">{t(product.summary)}</p>
+                <p className="text-sm font-bold mt-2" style={{ color: theme.accent }}>{t(product.tag)}</p>
               </div>
             </article>
           ))}

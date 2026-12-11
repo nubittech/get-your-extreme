@@ -14,6 +14,7 @@ create table if not exists public.events (
   booked integer not null default 0,
   price numeric,
   whatsapp_contact_required boolean not null default false,
+  translations jsonb not null default '{}'::jsonb,
   title text not null,
   summary text not null,
   details text not null,
@@ -28,6 +29,8 @@ alter table public.events alter column time drop not null;
 alter table public.events alter column price drop not null;
 alter table public.events
 add column if not exists whatsapp_contact_required boolean not null default false;
+alter table public.events
+add column if not exists translations jsonb not null default '{}'::jsonb;
 
 create index if not exists events_date_time_idx on public.events (date, time);
 create index if not exists events_category_date_idx on public.events (category, date);

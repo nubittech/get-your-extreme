@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { useExperience } from '../context/ExperienceContext';
 import EventCalendarPanel from '../components/EventCalendarPanel';
 import { ExperienceCategory, EXPERIENCE_CATEGORY_LABELS } from '../data/experienceThemes';
+import { useLanguage } from '../context/LanguageContext';
 
 const heroCategoryItems: Array<{
   key: ExperienceCategory;
@@ -15,6 +16,7 @@ const heroCategoryItems: Array<{
 
 const Home: React.FC = () => {
   const { activeCategory, setActiveCategory, theme } = useExperience();
+  const { t } = useLanguage();
   const activeCategoryIndex = heroCategoryItems.findIndex((item) => item.key === activeCategory);
 
   const [newsletterEmail, setNewsletterEmail] = useState('');
@@ -22,10 +24,10 @@ const Home: React.FC = () => {
   const handleNewsletterSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!newsletterEmail.trim()) {
-      alert('Please enter your email address.');
+      alert(t('Enter your email'));
       return;
     }
-    alert('Thanks. We saved your email for route updates.');
+    alert(t('Thanks. We saved your email for route updates.'));
     setNewsletterEmail('');
   };
 
@@ -78,7 +80,7 @@ const Home: React.FC = () => {
           <div className="w-full max-w-[980px] mb-8">
             <div
               className="relative grid grid-cols-3 p-1 rounded-xl border border-white/15 bg-black/25 backdrop-blur-md"
-              aria-label="Category selector"
+              aria-label={t('Category selector')}
             >
               <span
                 className="absolute top-1 bottom-1 left-1 rounded-lg shadow-lg transition-transform duration-300 ease-out"
@@ -98,19 +100,16 @@ const Home: React.FC = () => {
                   }`}
                 >
                   <span className="material-symbols-outlined text-base">{item.icon}</span>
-                  <span>{item.label}</span>
+                  <span>{t(item.label)}</span>
                 </button>
               ))}
             </div>
           </div>
           <h1 className="text-white text-5xl md:text-7xl font-black leading-tight tracking-[-0.033em] mb-8 drop-shadow-2xl">
-            {theme.heroTitle.split(' ').slice(0, 4).join(' ')} <br/>
-            <span className="drop-shadow-md" style={{ color: theme.accent }}>
-              {theme.heroTitle.split(' ').slice(4).join(' ')}
-            </span>
+            <span className="drop-shadow-md" style={{ color: theme.accent }}>{t(theme.heroTitle)}</span>
           </h1>
           <p className="text-white text-lg md:text-xl font-medium leading-relaxed max-w-2xl mb-12 drop-shadow-lg text-shadow-sm">
-            {theme.heroSubtitle}
+            {t(theme.heroSubtitle)}
           </p>
           <div id="booking-form" className="w-full max-w-5xl mt-2">
             <EventCalendarPanel embedded />
@@ -122,30 +121,30 @@ const Home: React.FC = () => {
       <section className="py-24 bg-[#f6f7f8] dark:bg-[#101a22]">
         <div className="max-w-[1200px] mx-auto px-10">
           <div className="text-center mb-16">
-            <h2 className="font-bold tracking-widest text-sm uppercase mb-3" style={{ color: theme.accent }}>{theme.label} Program</h2>
-            <h3 className="text-4xl font-extrabold text-slate-900 dark:text-white">Why Choose Our Adventures</h3>
+            <h2 className="font-bold tracking-widest text-sm uppercase mb-3" style={{ color: theme.accent }}>{t(theme.label)} {t('Program')}</h2>
+            <h3 className="text-4xl font-extrabold text-slate-900 dark:text-white">{t('Why Choose Our Adventures')}</h3>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-12">
             <div className="flex flex-col items-center text-center group">
               <div className="size-16 rounded-2xl bg-[#1183d4]/10 flex items-center justify-center text-[#1183d4] mb-6 group-hover:bg-[#1183d4] group-hover:text-white transition-all">
                 <span className="material-symbols-outlined text-3xl">surfing</span>
               </div>
-              <h4 className="text-xl font-bold mb-4 text-slate-900 dark:text-white">Elite Equipment</h4>
-              <p className="text-slate-600 dark:text-white/60 leading-relaxed">We provide only top-of-the-line gear from industry-leading brands to ensure your safety and maximum performance.</p>
+              <h4 className="text-xl font-bold mb-4 text-slate-900 dark:text-white">{t('Elite Equipment')}</h4>
+              <p className="text-slate-600 dark:text-white/60 leading-relaxed">{t('We provide only top-of-the-line gear from industry-leading brands to ensure your safety and maximum performance.')}</p>
             </div>
             <div className="flex flex-col items-center text-center group">
               <div className="size-16 rounded-2xl bg-[#1183d4]/10 flex items-center justify-center text-[#1183d4] mb-6 group-hover:bg-[#1183d4] group-hover:text-white transition-all">
                 <span className="material-symbols-outlined text-3xl">map</span>
               </div>
-              <h4 className="text-xl font-bold mb-4 text-slate-900 dark:text-white">Secret Routes</h4>
-              <p className="text-slate-600 dark:text-white/60 leading-relaxed">Our guides know the hidden gems of the Antalya coast that aren't on any standard tourist map.</p>
+              <h4 className="text-xl font-bold mb-4 text-slate-900 dark:text-white">{t('Secret Routes')}</h4>
+              <p className="text-slate-600 dark:text-white/60 leading-relaxed">{t("Our guides know the hidden gems of the Antalya coast that aren't on any standard tourist map.")}</p>
             </div>
             <div className="flex flex-col items-center text-center group">
               <div className="size-16 rounded-2xl bg-[#1183d4]/10 flex items-center justify-center text-[#1183d4] mb-6 group-hover:bg-[#1183d4] group-hover:text-white transition-all">
                 <span className="material-symbols-outlined text-3xl">airport_shuttle</span>
               </div>
-              <h4 className="text-xl font-bold mb-4 text-slate-900 dark:text-white">Transfer Support</h4>
-              <p className="text-slate-600 dark:text-white/60 leading-relaxed">We offer transportation support for our international guests. All of our transfers are carried out with well-maintained vehicles that prioritize our guests&apos; comfort.</p>
+              <h4 className="text-xl font-bold mb-4 text-slate-900 dark:text-white">{t('Transfer Support')}</h4>
+              <p className="text-slate-600 dark:text-white/60 leading-relaxed">{t("We offer transportation support for our international guests. All of our transfers are carried out with well-maintained vehicles that prioritize our guests' comfort.")}</p>
             </div>
           </div>
         </div>
@@ -157,34 +156,33 @@ const Home: React.FC = () => {
           <div className="flex flex-col md:flex-row items-center gap-16">
             <div className="flex-1 space-y-6">
               <h2 className="text-3xl md:text-5xl font-extrabold leading-tight text-slate-900 dark:text-white">
-                Explore the Mediterranean
+                {t('Explore the Mediterranean')}
               </h2>
               <div className="space-y-4 text-slate-600 dark:text-white/70 text-lg leading-relaxed">
                 <p>
-                  We turn outdoor sports into a smooth, enjoyable, and unforgettable experience. Our goal is to make you feel safe, comfortable, and completely present in the moment.
+                  {t('We turn outdoor sports into a smooth, enjoyable, and unforgettable experience. Our goal is to make you feel safe, comfortable, and completely present in the moment.')}
                 </p>
                 <p>
-                  In some of Antalya&apos;s most unique locations, we offer experiences for every level including SUP, climbing, cycling, and outdoor adventures. With carefully designed routes, you don&apos;t just do sports — you truly experience nature.
+                  {t("In some of Antalya's most unique locations, we offer experiences for every level including SUP, climbing, cycling, and outdoor adventures. With carefully designed routes, you don't just do sports — you truly experience nature.")}
                 </p>
                 <p>
-                  Throughout the activity, we capture your moments with photo and video, while our team supports you to make your experience the best it can be.
+                  {t('Throughout the activity, we capture your moments with photo and video, while our team supports you to make your experience the best it can be.')}
                 </p>
                 <p>
-                  Whether you find peace in the middle of the sea, reach the top of the rocks, or ride through nature...
-                  Every experience is designed to give you a sense of freedom.
+                  {t('Whether you find peace in the middle of the sea, reach the top of the rocks, or ride through nature... Every experience is designed to give you a sense of freedom.')}
                 </p>
                 <p>
-                  Swim, explore, have fun, meet new people, and connect with nature.
+                  {t('Swim, explore, have fun, meet new people, and connect with nature.')}
                 </p>
                 <p className="font-semibold text-slate-800 dark:text-white">
-                  This is not just an activity.
+                  {t('This is not just an activity.')}
                   <br />
-                  Wherever you are, freedom is with you.
+                  {t('Wherever you are, freedom is with you.')}
                 </p>
               </div>
               <div className="pt-4">
                 <a href="#booking-form" className="px-8 py-4 border-2 border-[#1183d4] text-[#1183d4] font-bold rounded-lg hover:bg-[#1183d4] hover:text-white transition-all flex items-center gap-2 w-fit">
-                  Our Story <span className="material-symbols-outlined">trending_flat</span>
+                {t('Our Story')} <span className="material-symbols-outlined">trending_flat</span>
                 </a>
               </div>
             </div>
@@ -221,17 +219,17 @@ const Home: React.FC = () => {
             <div className="absolute top-0 right-0 p-8 opacity-10">
               <span className="material-symbols-outlined text-[200px] rotate-12">sailing</span>
             </div>
-            <h2 className="text-3xl md:text-4xl font-black mb-4 text-white">Ready for your next adventure?</h2>
-            <p className="text-white/80 mb-8 max-w-xl mx-auto">Join our community and get exclusive early access to new routes and seasonal discounts.</p>
+            <h2 className="text-3xl md:text-4xl font-black mb-4 text-white">{t('Ready for your next adventure?')}</h2>
+            <p className="text-white/80 mb-8 max-w-xl mx-auto">{t('Join our community and get exclusive early access to new routes and seasonal discounts.')}</p>
             <form className="flex flex-col md:flex-row gap-4 max-w-md mx-auto" onSubmit={handleNewsletterSubmit}>
               <input
                 className="flex-1 px-6 py-4 rounded-xl bg-white/20 border-white/30 text-white placeholder:text-white/60 focus:ring-0 focus:border-white"
-                placeholder="Enter your email"
+                placeholder={t('Enter your email')}
                 type="email"
                 value={newsletterEmail}
                 onChange={(e) => setNewsletterEmail(e.target.value)}
               />
-              <button className="bg-white text-[#1183d4] font-bold px-8 py-4 rounded-xl hover:bg-[#f6f7f8] transition-colors">Join Now</button>
+              <button className="bg-white text-[#1183d4] font-bold px-8 py-4 rounded-xl hover:bg-[#f6f7f8] transition-colors">{t('Join Now')}</button>
             </form>
           </div>
         </div>

@@ -1,5 +1,16 @@
 import { ExperienceCategory } from '../data/experienceThemes';
 
+export type EventLanguage = 'en' | 'uk' | 'ru';
+
+export interface LocalizedEventContent {
+  title: string;
+  summary: string;
+  details: string;
+  serviceStops: string[];
+}
+
+export type EventTranslations = Partial<Record<EventLanguage, LocalizedEventContent>>;
+
 export interface EventScheduleItem {
   id: string;
   category: ExperienceCategory;
@@ -11,6 +22,7 @@ export interface EventScheduleItem {
   booked: number;
   price: number | null;
   whatsappContactRequired?: boolean;
+  translations?: EventTranslations;
   title: string;
   summary: string;
   details: string;
@@ -26,6 +38,7 @@ export interface EventCreateInput {
   capacity: number;
   price: number | null;
   whatsappContactRequired: boolean;
+  translations?: EventTranslations;
   title: string;
   summary: string;
   details: string;

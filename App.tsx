@@ -11,6 +11,7 @@ import { ExperienceProvider } from './context/ExperienceContext';
 import { AuthProvider, useAuth } from './context/AuthContext';
 import AuthModal from './components/AuthModal';
 import { isSupabaseConfigured } from './services/supabase';
+import { LanguageProvider } from './context/LanguageContext';
 
 // Failsafe component to handle legacy hash URLs if the index.html script fails
 const HashRedirectHandler = () => {
@@ -74,8 +75,9 @@ const RequireAdmin: React.FC<{ children: React.ReactNode }> = ({ children }) => 
 
 const App: React.FC = () => {
   return (
-    <AuthProvider>
-      <ExperienceProvider>
+    <LanguageProvider>
+      <AuthProvider>
+        <ExperienceProvider>
         <BrowserRouter>
           <HashRedirectHandler />
           <Routes>
@@ -110,8 +112,9 @@ const App: React.FC = () => {
           </Routes>
           <AuthModal />
         </BrowserRouter>
-      </ExperienceProvider>
-    </AuthProvider>
+        </ExperienceProvider>
+      </AuthProvider>
+    </LanguageProvider>
   );
 };
 

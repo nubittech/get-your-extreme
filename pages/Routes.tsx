@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { useExperience } from '../context/ExperienceContext';
 import { ExperienceCategory } from '../data/experienceThemes';
 import { MEDIA_ASSETS } from '../data/mediaAssets';
+import { useLanguage } from '../context/LanguageContext';
 
 type RouteItem = {
   id: string;
@@ -115,6 +116,7 @@ const routesByCategory: Record<ExperienceCategory, RouteItem[]> = {
 
 const RoutesPage: React.FC = () => {
   const { activeCategory, activeDate, theme } = useExperience();
+  const { t } = useLanguage();
   const [selectedRoute, setSelectedRoute] = useState<RouteItem | null>(null);
   const [imageRatios, setImageRatios] = useState<Record<string, number>>({});
   const routesData = routesByCategory[activeCategory];
@@ -140,11 +142,10 @@ const RoutesPage: React.FC = () => {
       <div className="mb-12">
         <div className="flex flex-col gap-4">
           <h1 className="text-slate-900 dark:text-white text-5xl font-black leading-tight tracking-tight">
-            {theme.label} Routes and Maps
+            {t(theme.label)} {t('Routes and Maps')}
           </h1>
           <p className="text-slate-500 dark:text-[#9dadb9] text-lg max-w-2xl leading-relaxed">
-            Active day: {activeDate}. Review route details and open expanded briefing
-            in-page before sending a reservation request.
+            {t('Active day:')} {activeDate}. {t('Review route details and open expanded briefing in-page before sending a reservation request.')}
           </p>
         </div>
       </div>
@@ -178,50 +179,50 @@ const RoutesPage: React.FC = () => {
                   className="absolute top-6 left-6 px-4 py-1.5 rounded-full text-xs font-bold text-white uppercase tracking-widest shadow-lg"
                   style={{ backgroundColor: route.tagColor }}
                 >
-                  {route.tag}
+                  {t(route.tag)}
                 </div>
                 <div className="absolute bottom-4 right-4 bg-white/90 dark:bg-black/70 backdrop-blur-sm px-3 py-1 rounded text-xs font-bold text-slate-900 dark:text-white flex items-center gap-1 shadow-sm">
                   <span className="material-symbols-outlined text-sm">open_in_full</span>
-                  Open Route Details
+                  {t('Open Route Details')}
                 </div>
               </button>
 
               <div className="w-full lg:w-[45%] p-8 md:p-12 flex flex-col justify-center">
                 <div className="flex items-center gap-2 mb-4" style={{ color: theme.accent }}>
                   <span className="material-symbols-outlined">explore</span>
-                  <span className="text-xs font-bold uppercase tracking-widest">Route {index + 1}</span>
+                  <span className="text-xs font-bold uppercase tracking-widest">{t('Route')} {index + 1}</span>
                 </div>
                 <h2 className="text-3xl font-black text-slate-900 dark:text-white mb-4 leading-tight">
-                  {route.title}
+                  {t(route.title)}
                 </h2>
                 <p className="text-slate-600 dark:text-[#9dadb9] mb-8 leading-relaxed">
-                  {route.description}
+                  {t(route.description)}
                 </p>
 
                 <div className="grid grid-cols-2 gap-y-6 gap-x-4 mb-8">
                   <div className="flex flex-col">
-                    <span className="text-slate-400 text-xs font-bold uppercase">Distance</span>
+                    <span className="text-slate-400 text-xs font-bold uppercase">{t('Distance')}</span>
                     <div className="flex items-center gap-1 text-slate-900 dark:text-white font-bold text-lg">
                       <span className="material-symbols-outlined text-base" style={{ color: theme.accent }}>straighten</span>
                       {route.stats.distance}
                     </div>
                   </div>
                   <div className="flex flex-col">
-                    <span className="text-slate-400 text-xs font-bold uppercase">Duration</span>
+                    <span className="text-slate-400 text-xs font-bold uppercase">{t('Duration')}</span>
                     <div className="flex items-center gap-1 text-slate-900 dark:text-white font-bold text-lg">
                       <span className="material-symbols-outlined text-base" style={{ color: theme.accent }}>schedule</span>
                       {route.stats.time}
                     </div>
                   </div>
                   <div className="flex flex-col">
-                    <span className="text-slate-400 text-xs font-bold uppercase">Level</span>
+                    <span className="text-slate-400 text-xs font-bold uppercase">{t('Level')}</span>
                     <div className="flex items-center gap-1 text-slate-900 dark:text-white font-bold text-lg">
                       <span className="material-symbols-outlined text-base" style={{ color: theme.accent }}>signal_cellular_alt</span>
                       {route.stats.level}
                     </div>
                   </div>
                   <div className="flex flex-col">
-                    <span className="text-slate-400 text-xs font-bold uppercase">Type</span>
+                    <span className="text-slate-400 text-xs font-bold uppercase">{t('Type')}</span>
                     <div className="flex items-center gap-1 text-slate-900 dark:text-white font-bold text-lg">
                       <span className="material-symbols-outlined text-base" style={{ color: theme.accent }}>alt_route</span>
                       {route.stats.type}
@@ -277,35 +278,35 @@ const RoutesPage: React.FC = () => {
                 </figcaption>
               </figure>
               <p className="text-slate-700 dark:text-slate-200 leading-relaxed">
-                {selectedRoute.description}
+                {t(selectedRoute.description)}
               </p>
 
               <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
                 <div className="rounded-lg border border-slate-200 dark:border-white/10 p-3">
-                  <p className="text-xs text-slate-500 uppercase font-bold">Distance</p>
+                  <p className="text-xs text-slate-500 uppercase font-bold">{t('Distance')}</p>
                   <p className="font-bold text-slate-900 dark:text-white">{selectedRoute.stats.distance}</p>
                 </div>
                 <div className="rounded-lg border border-slate-200 dark:border-white/10 p-3">
-                  <p className="text-xs text-slate-500 uppercase font-bold">Duration</p>
+                  <p className="text-xs text-slate-500 uppercase font-bold">{t('Duration')}</p>
                   <p className="font-bold text-slate-900 dark:text-white">{selectedRoute.stats.time}</p>
                 </div>
                 <div className="rounded-lg border border-slate-200 dark:border-white/10 p-3">
-                  <p className="text-xs text-slate-500 uppercase font-bold">Level</p>
+                  <p className="text-xs text-slate-500 uppercase font-bold">{t('Level')}</p>
                   <p className="font-bold text-slate-900 dark:text-white">{selectedRoute.stats.level}</p>
                 </div>
                 <div className="rounded-lg border border-slate-200 dark:border-white/10 p-3">
-                  <p className="text-xs text-slate-500 uppercase font-bold">Type</p>
+                  <p className="text-xs text-slate-500 uppercase font-bold">{t('Type')}</p>
                   <p className="font-bold text-slate-900 dark:text-white">{selectedRoute.stats.type}</p>
                 </div>
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div className="rounded-xl bg-slate-50 dark:bg-[#11181e] p-4 border border-slate-200 dark:border-white/10">
-                  <p className="text-xs uppercase font-bold" style={{ color: theme.accent }}>Meeting Point</p>
+                  <p className="text-xs uppercase font-bold" style={{ color: theme.accent }}>{t('Meeting Point')}</p>
                   <p className="mt-2 text-slate-700 dark:text-slate-200">{selectedRoute.meetingPoint}</p>
                 </div>
                 <div className="rounded-xl bg-slate-50 dark:bg-[#11181e] p-4 border border-slate-200 dark:border-white/10">
-                  <p className="text-xs uppercase font-bold" style={{ color: theme.accent }}>Best For</p>
+                  <p className="text-xs uppercase font-bold" style={{ color: theme.accent }}>{t('Best For')}</p>
                   <p className="mt-2 text-slate-700 dark:text-slate-200">{selectedRoute.bestFor}</p>
                 </div>
               </div>
@@ -318,14 +319,14 @@ const RoutesPage: React.FC = () => {
                   className="inline-flex items-center justify-center rounded-lg px-5 py-3 text-sm font-bold text-white"
                   style={{ backgroundColor: theme.accent }}
                 >
-                  Open Pickup In Google Maps
+                  {t('Open Pickup In Google Maps')}
                 </a>
                 <a
                   href="/#booking-form"
                   className="inline-flex items-center justify-center rounded-lg border px-5 py-3 text-sm font-bold"
                   style={{ borderColor: theme.accent, color: theme.accent }}
                 >
-                  Request This Route
+                  {t('Request This Route')}
                 </a>
                 <a
                   href="https://wa.me/905425550000?text=Hello%2C%20we%20want%20details%20about%20this%20route."
@@ -334,7 +335,7 @@ const RoutesPage: React.FC = () => {
                   className="inline-flex items-center justify-center rounded-lg border px-5 py-3 text-sm font-bold"
                   style={{ borderColor: theme.accent, color: theme.accent }}
                 >
-                  Ask on WhatsApp
+                  {t('Ask on WhatsApp')}
                 </a>
               </div>
             </div>

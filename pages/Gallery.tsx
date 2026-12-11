@@ -2,6 +2,7 @@ import React from 'react';
 import { useExperience } from '../context/ExperienceContext';
 import { ExperienceCategory } from '../data/experienceThemes';
 import { MEDIA_ASSETS } from '../data/mediaAssets';
+import { useLanguage } from '../context/LanguageContext';
 
 type GalleryItem = {
   image: string;
@@ -91,29 +92,30 @@ const galleryByCategory: Record<ExperienceCategory, GalleryItem[]> = {
 
 const Gallery: React.FC = () => {
   const { activeCategory, activeDate, theme } = useExperience();
+  const { t } = useLanguage();
   const items = galleryByCategory[activeCategory];
 
   return (
     <div className="mx-auto max-w-[1200px] px-6 py-12 md:py-20">
       <div className="flex flex-col gap-4 mb-12">
         <h1 className="text-4xl md:text-6xl font-black leading-tight tracking-[-0.033em] text-slate-900 dark:text-white">
-          {theme.label} Gallery
+          {t(theme.label)} {t('Gallery')}
         </h1>
         <p className="text-slate-500 dark:text-[#9dadb9] text-lg max-w-2xl leading-relaxed">
-          {theme.galleryHeadline} Active date filter: {activeDate}.
+          {t(theme.galleryHeadline)} {t('Active date filter:')} {activeDate}.
         </p>
       </div>
 
       <div className="mb-10 rounded-xl border border-slate-200 dark:border-[#3b4954] bg-white/60 dark:bg-[#1b232a]/40 px-5 py-4">
         <div className="flex flex-wrap gap-2">
           <span className="rounded-full px-3 py-1 text-xs font-bold" style={{ backgroundColor: theme.accentSoft, color: theme.accent }}>
-            {theme.label} Program
+            {t(theme.label)} {t('Program')}
           </span>
           <span className="rounded-full px-3 py-1 text-xs font-bold" style={{ backgroundColor: theme.accentSoft, color: theme.accent }}>
-            Group Sessions
+            {t('Group Sessions')}
           </span>
           <span className="rounded-full px-3 py-1 text-xs font-bold" style={{ backgroundColor: theme.accentSoft, color: theme.accent }}>
-            Equipment Moments
+            {t('Equipment Moments')}
           </span>
         </div>
       </div>
@@ -137,7 +139,7 @@ const Gallery: React.FC = () => {
           className="inline-flex items-center justify-center rounded-lg px-6 py-3 text-sm font-bold text-white"
           style={{ backgroundColor: theme.accent }}
         >
-          Send Reservation Request
+          {t('Send Reservation Request')}
         </a>
       </div>
     </div>

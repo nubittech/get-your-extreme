@@ -6,14 +6,17 @@ import { listEvents } from '../services/events';
 import { createCheckoutForm } from '../services/payments';
 import { createReservation, updateReservationStatus } from '../services/reservations';
 import { EventScheduleItem } from '../types/event';
+import { SiteLanguage, useLanguage } from '../context/LanguageContext';
 
 const toISODate = (date: Date) => {
   const offsetMs = date.getTimezoneOffset() * 60_000;
   return new Date(date.getTime() - offsetMs).toISOString().split('T')[0];
 };
 
-const getMonthLabel = (year: number, monthIndex: number) =>
-  new Date(year, monthIndex, 1).toLocaleString('en-US', {
+const localeByLanguage: Record<SiteLanguage, string> = { tr: 'tr-TR', en: 'en-US', uk: 'uk-UA', ru: 'ru-RU' };
+
+const getMonthLabel = (year: number, monthIndex: number, locale: string) =>
+  new Date(year, monthIndex, 1).toLocaleString(locale, {
     month: 'long',
     year: 'numeric'
   });
@@ -21,9 +24,9 @@ const getMonthLabel = (year: number, monthIndex: number) =>
 const weekDays = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 const PENDING_RESERVATION_KEY = 'gye_pending_reservation';
 
-const formatISODateLabel = (isoDate: string) => {
+const formatISODateLabel = (isoDate: string, locale: string) => {
   const [year, month, day] = isoDate.split('-').map(Number);
-  return new Date(year, month - 1, day).toLocaleDateString('en-US', {
+  return new Date(year, month - 1, day).toLocaleDateString(locale, {
     weekday: 'long',
     month: 'long',
     day: 'numeric'
@@ -283,6 +286,8 @@ const createTicketCanvas = async (ticket: GeneratedTicket, accent: string) => {
 
 const EventCalendarPanel: React.FC<EventCalendarPanelProps> = ({ embedded = false }) => {
   const { activeCategory, activeDate, setActiveDate, theme } = useExperience();
+  const { language, t } = useLanguage();
+  const locale = localeByLanguage[language];
   const isPaymentEnabled = false;
   const [viewYearMonth, setViewYearMonth] = useState(activeDate.slice(0, 7));
   const [selectedEventId, setSelectedEventId] = useState<string | null>(null);
@@ -602,6 +607,13 @@ This Information Notice enters into force on the date it is published on the web
     () => selectedDayEvents.find((item) => item.id === selectedEventId) ?? selectedDayEvents[0] ?? null,
     [selectedDayEvents, selectedEventId]
   );
+  const localizedEventContent = selectedEvent && language !== 'tr'
+    ? selectedEvent.translations?.[language]
+    : undefined;
+  const displayedEventTitle = localizedEventContent?.title ?? selectedEvent?.title ?? '';
+  const displayedEventSummary = localizedEventContent?.summary ?? selectedEvent?.summary ?? '';
+  const displayedEventDetails = localizedEventContent?.details ?? selectedEvent?.details ?? '';
+  const displayedServiceStops = localizedEventContent?.serviceStops ?? selectedEvent?.serviceStops ?? [];
 
   useEffect(() => {
     setViewYearMonth(activeDate.slice(0, 7));
@@ -733,7 +745,7 @@ This Information Notice enters into force on the date it is published on the web
     setIsSubmitting(true);
     try {
       const ticket = buildTicketPayload(
-        selectedEvent,
+        { ...selectedEvent, title: displayedEventTitle, serviceStops: displayedServiceStops },
         { ...reservationForm, fullName, email, phone, participants: String(seatsRequested) },
         activeDate,
         ticketParticipantNames
@@ -742,9 +754,9 @@ This Information Notice enters into force on the date it is published on the web
       const reservationDraft = {
         customerName: fullName,
         customerPhone: phone,
-        activity: `${theme.label} Event: ${selectedEvent.title}`,
+        activity: `${t(theme.label)} Event: ${displayedEventTitle}`,
         // Keep DB route payload compact; long participant lists can exceed varchar limits.
-        route: `Pickup ${reservationForm.pickupStop}${reservationForm.hotelName.trim() ? ` | Hotel ${reservationForm.hotelName.trim()}` : ''} | Seats ${seatsRequested}${normalizedParticipantNames.length > 0 ? ` | Guests:${normalizedParticipantNames.join(', ')}` : ''} | ${selectedEvent.serviceStops.join(' -> ')}`,
+        route: `Pickup ${reservationForm.pickupStop}${reservationForm.hotelName.trim() ? ` | Hotel ${reservationForm.hotelName.trim()}` : ''} | Seats ${seatsRequested}${normalizedParticipantNames.length > 0 ? ` | Guests:${normalizedParticipantNames.join(', ')}` : ''} | ${displayedServiceStops.join(' -> ')}`,
         date: activeDate,
         source: 'event' as const,
         amount: selectedEvent.price * seatsRequested,
@@ -789,7 +801,7 @@ This Information Notice enters into force on the date it is published on the web
         },
         item: {
           id: String(selectedEvent.id),
-          name: selectedEvent.title,
+          name: displayedEventTitle,
           category: selectedEvent.category,
           price: reservationDraft.amount ?? 0
         },
@@ -885,10 +897,10 @@ This Information Notice enters into force on the date it is published on the web
         {!embedded && (
           <div className="mb-8">
             <h2 className="text-3xl md:text-4xl font-black text-slate-900 dark:text-white">
-              Event Calendar
+              {t('Event Calendar')}
             </h2>
             <p className="text-slate-600 dark:text-white/70 mt-2">
-              Select a day to see {theme.label} events and available slots.
+              {t('Select a day to see {activity} events and available slots.', { activity: t(theme.label) })}
             </p>
           </div>
         )}
@@ -907,24 +919,24 @@ This Information Notice enters into force on the date it is published on the web
                 onClick={goToPreviousMonth}
                 className="rounded-md border border-slate-300 dark:border-white/15 px-3 py-1.5 text-sm font-bold text-slate-700 dark:text-white"
               >
-                Prev
+                {t('Prev')}
               </button>
               <p className="text-lg font-black text-slate-900 dark:text-white">
-                {getMonthLabel(viewYear, viewMonth - 1)}
+                {getMonthLabel(viewYear, viewMonth - 1, locale)}
               </p>
               <button
                 type="button"
                 onClick={goToNextMonth}
                 className="rounded-md border border-slate-300 dark:border-white/15 px-3 py-1.5 text-sm font-bold text-slate-700 dark:text-white"
               >
-                Next
+                {t('Next')}
               </button>
             </div>
 
             <div className="grid grid-cols-7 gap-2 text-center mb-2">
               {weekDays.map((item) => (
                 <div key={item} className="text-[11px] md:text-xs font-bold text-slate-500 dark:text-white/60">
-                  {item}
+                  {new Date(2024, 0, 7 + weekDays.indexOf(item)).toLocaleDateString(locale, { weekday: 'short' })}
                 </div>
               ))}
             </div>
@@ -989,15 +1001,15 @@ This Information Notice enters into force on the date it is published on the web
             <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
               <div>
                 <h3 className="text-xl font-black text-slate-900 dark:text-white">
-                  {formatISODateLabel(activeDate)}
+                  {formatISODateLabel(activeDate, locale)}
                 </h3>
                 <p className="text-sm mt-1" style={{ color: theme.accent }}>
-                  {theme.label} schedule
+                  {t('{activity} schedule', { activity: t(theme.label) })}
                 </p>
               </div>
               {selectedDayEvents.length > 0 && (
                 <p className="text-sm font-bold" style={{ color: theme.accent }}>
-                  {selectedDayEvents.length} Active Events
+                  {selectedDayEvents.length} {t('Active Events')}
                 </p>
               )}
             </div>
@@ -1012,7 +1024,7 @@ This Information Notice enters into force on the date it is published on the web
               {isEventsLoading && (
                 <div className="rounded-xl border border-dashed border-slate-300 dark:border-white/20 px-4 py-6 text-center">
                   <p className="text-slate-600 dark:text-white/70 text-sm font-medium">
-                    Loading events...
+                    {t('Loading events...')}
                   </p>
                 </div>
               )}
@@ -1020,7 +1032,7 @@ This Information Notice enters into force on the date it is published on the web
               {!isEventsLoading && selectedDayEvents.length === 0 && (
                 <div className="rounded-xl border border-dashed border-slate-300 dark:border-white/20 px-4 py-6 text-center">
                   <p className="text-slate-600 dark:text-white/70 text-sm font-medium">
-                    No event published for this day.
+                    {t('No event published for this day.')}
                   </p>
                 </div>
               )}
@@ -1043,7 +1055,7 @@ This Information Notice enters into force on the date it is published on the web
                       >
                         <div className="flex items-center justify-between gap-2">
                           <h4 className="text-base font-black leading-tight text-slate-900 dark:text-white">
-                            {event.title}
+                            {(language === 'tr' ? undefined : event.translations?.[language])?.title ?? event.title}
                           </h4>
                           {event.time && (
                             <span className="shrink-0 text-sm font-black" style={{ color: theme.accent }}>
@@ -1052,7 +1064,7 @@ This Information Notice enters into force on the date it is published on the web
                           )}
                         </div>
                         <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-slate-600 dark:text-white/70">
-                          {event.summary}
+                          {(language === 'tr' ? undefined : event.translations?.[language])?.summary ?? event.summary}
                         </p>
                         {event.whatsappContactRequired && (
                           <a
@@ -1101,12 +1113,12 @@ This Information Notice enters into force on the date it is published on the web
                   {selectedEvent && (
                     <>
                       {(() => {
-                        const detailLines = parseEventDetailsLines(selectedEvent.details);
+        const detailLines = parseEventDetailsLines(displayedEventDetails);
                         const routeDistanceKm = getEventRouteDistanceKm(selectedEvent);
                         return (
                       <article className="rounded-xl border border-slate-200 dark:border-white/10 p-4 bg-slate-50 dark:bg-[#0f1922] text-left">
                         <div className="flex items-start justify-between gap-3">
-                          <h4 className="font-bold text-slate-900 dark:text-white">{selectedEvent.title}</h4>
+                          <h4 className="font-bold text-slate-900 dark:text-white">{displayedEventTitle}</h4>
                           {selectedEvent.time && (
                             <span
                               className="rounded-full px-2.5 py-1 text-xs font-bold"
@@ -1116,7 +1128,7 @@ This Information Notice enters into force on the date it is published on the web
                             </span>
                           )}
                         </div>
-                        <p className="mt-2 text-left text-sm text-slate-600 dark:text-white/70">{selectedEvent.summary}</p>
+                        <p className="mt-2 text-left text-sm text-slate-600 dark:text-white/70">{displayedEventSummary}</p>
                         {selectedEvent.whatsappContactRequired && (
                           <a
                             href="https://wa.me/905425550000"
@@ -1124,7 +1136,7 @@ This Information Notice enters into force on the date it is published on the web
                             rel="noreferrer"
                             className="mt-3 inline-flex rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-3 py-2 text-sm font-semibold text-emerald-600 dark:text-emerald-300 hover:bg-emerald-500/15"
                           >
-                            Güncel servis durumu ve detaylar için WhatsApp’tan bize ulaşın.
+                            {t('For current service status and details, contact us on WhatsApp.')}
                           </a>
                         )}
                         {detailLines.length > 0 && (
@@ -1184,7 +1196,7 @@ This Information Notice enters into force on the date it is published on the web
                           {selectedEvent.serviceStops.map((stop, idx) => (
                             <React.Fragment key={stop}>
                               <span className="rounded-md bg-slate-100 dark:bg-[#0f1922] px-2.5 py-1 text-xs font-semibold text-slate-700 dark:text-white/85">
-                                {stop}
+                                {displayedServiceStops[idx] ?? stop}
                               </span>
                               {idx < selectedEvent.serviceStops.length - 1 && (
                                 <span className="text-slate-400 text-xs">---</span>
@@ -1212,12 +1224,12 @@ This Information Notice enters into force on the date it is published on the web
                         </div>
                       ) : (
                       <form className="rounded-xl border border-slate-200 dark:border-white/10 p-4 space-y-3" onSubmit={handleReservationSubmit}>
-                        <p className="text-sm font-bold text-slate-900 dark:text-white">Complete Reservation</p>
+                          <p className="text-sm font-bold text-slate-900 dark:text-white">{t('Complete Reservation')}</p>
 
                         <div className="grid grid-cols-1 gap-3">
                           <div className="space-y-1">
                             <label className="text-xs font-bold uppercase tracking-wide text-slate-500 dark:text-white/60">
-                              Pickup Stop
+                              {t('Pickup Stop')}
                             </label>
                             <select
                               name="pickupStop"
@@ -1225,8 +1237,8 @@ This Information Notice enters into force on the date it is published on the web
                               onChange={handleFormChange}
                               className="w-full rounded-lg border border-slate-300 dark:border-white/15 bg-white dark:bg-[#16202a] px-3 py-2 text-slate-900 dark:text-white"
                             >
-                              {selectedEvent.serviceStops.map((stop) => (
-                                <option key={stop} value={stop}>{stop}</option>
+                              {selectedEvent.serviceStops.map((stop, index) => (
+                                <option key={stop} value={stop}>{displayedServiceStops[index] ?? stop}</option>
                               ))}
                             </select>
                           </div>
@@ -1234,7 +1246,7 @@ This Information Notice enters into force on the date it is published on the web
                           <div className="grid grid-cols-2 gap-3">
                             <div className="space-y-1">
                               <label className="text-xs font-bold uppercase tracking-wide text-slate-500 dark:text-white/60">
-                                Participants
+                                {t('Participants')}
                               </label>
                               <input
                                 type="number"
@@ -1248,7 +1260,7 @@ This Information Notice enters into force on the date it is published on the web
                             </div>
                             <div className="space-y-1">
                               <label className="text-xs font-bold uppercase tracking-wide text-slate-500 dark:text-white/60">
-                                Total
+                                {t('Total')}
                               </label>
                               <div className="h-[42px] rounded-lg border border-slate-300 dark:border-white/15 px-3 flex items-center font-bold" style={{ color: theme.accent }}>
                                 EUR {selectedEvent.price * (Number(reservationForm.participants) || 0)}
@@ -1258,21 +1270,21 @@ This Information Notice enters into force on the date it is published on the web
 
                         <div className="space-y-1">
                           <label className="text-xs font-bold uppercase tracking-wide text-slate-500 dark:text-white/60">
-                            Full Name
+                            {t('Full Name')}
                           </label>
                           <input
                               type="text"
                               name="fullName"
                               value={reservationForm.fullName}
                               onChange={handleFormChange}
-                              placeholder="Name Surname"
+                              placeholder={t('Name Surname')}
                               className="w-full rounded-lg border border-slate-300 dark:border-white/15 bg-white dark:bg-[#16202a] px-3 py-2 text-slate-900 dark:text-white"
                             />
                           </div>
 
                           <div className="space-y-2">
                             <p className="text-xs font-bold uppercase tracking-wide text-slate-500 dark:text-white/60">
-                              Additional Participant Names
+                              {t('Additional Participant Names')}
                             </p>
                             {participantNames.map((name, idx) => (
                               <input
@@ -1286,7 +1298,7 @@ This Information Notice enters into force on the date it is published on the web
                                     return next;
                                   })
                                 }
-                                placeholder={`Participant ${idx + 2} Name Surname`}
+                                placeholder={`${t('Participant')} ${idx + 2} ${t('Name Surname')}`}
                                 className="w-full rounded-lg border border-slate-300 dark:border-white/15 bg-white dark:bg-[#16202a] px-3 py-2 text-slate-900 dark:text-white"
                               />
                             ))}
@@ -1294,7 +1306,7 @@ This Information Notice enters into force on the date it is published on the web
 
                           <div className="space-y-1">
                             <label className="text-xs font-bold uppercase tracking-wide text-slate-500 dark:text-white/60">
-                              Email
+                              {t('Email')}
                             </label>
                             <input
                               type="email"
@@ -1308,21 +1320,21 @@ This Information Notice enters into force on the date it is published on the web
 
                           <div className="space-y-1">
                             <label className="text-xs font-bold uppercase tracking-wide text-slate-500 dark:text-white/60">
-                              Hotel Name (Optional)
+                              {t('Hotel Name (Optional)')}
                             </label>
                             <input
                               type="text"
                               name="hotelName"
                               value={reservationForm.hotelName}
                               onChange={handleFormChange}
-                              placeholder="e.g. Rixos Sungate"
+                              placeholder={t('e.g. Rixos Sungate')}
                               className="w-full rounded-lg border border-slate-300 dark:border-white/15 bg-white dark:bg-[#16202a] px-3 py-2 text-slate-900 dark:text-white"
                             />
                           </div>
 
                           <div className="space-y-1">
                             <label className="text-xs font-bold uppercase tracking-wide text-slate-500 dark:text-white/60">
-                              Phone Number
+                              {t('Phone Number')}
                             </label>
                             <input
                               type="tel"
@@ -1336,7 +1348,7 @@ This Information Notice enters into force on the date it is published on the web
 
                           <div className="space-y-1">
                             <label className="text-xs font-bold uppercase tracking-wide text-slate-500 dark:text-white/60">
-                              Referral Code (Optional)
+                              {t('Referral Code (Optional)')}
                             </label>
                             <input
                               type="text"
@@ -1354,12 +1366,12 @@ This Information Notice enters into force on the date it is published on the web
                           onClick={() => setIsAgreementOpen(true)}
                           className="w-full rounded-lg border border-slate-200/70 dark:border-white/10 px-3 py-2 text-xs font-semibold text-slate-700 dark:text-white/80 hover:border-slate-300"
                         >
-                          Read Distance Sales & Service Agreement (KVKK)
+                          {t('Read Distance Sales & Service Agreement (KVKK)')}
                         </button>
 
                         {!isPaymentEnabled && (
                           <p className="rounded-lg border border-amber-400/30 bg-amber-400/10 px-3 py-2 text-xs text-amber-200">
-                            Credit card payments via iyzico are temporarily under development. Please complete your reservation without payment for now.
+                            {t('Credit card payments via iyzico are temporarily under development. Please complete your reservation without payment for now.')}
                           </p>
                         )}
 
@@ -1371,7 +1383,7 @@ This Information Notice enters into force on the date it is published on the web
                             className="mt-0.5 size-4 rounded border-slate-300 text-[#1183d4] focus:ring-[#1183d4]"
                           />
                           <span>
-                            I have read and accept the Distance Sales and Service Agreement.
+                            {t('I have read and accept the Distance Sales and Service Agreement.')}
                           </span>
                         </label>
 
@@ -1383,7 +1395,7 @@ This Information Notice enters into force on the date it is published on the web
                             className="mt-0.5 size-4 rounded border-slate-300 text-[#1183d4] focus:ring-[#1183d4]"
                           />
                           <span>
-                            I have read and understood the Personal Data Protection Information Notice.
+                            {t('I have read and understood the Personal Data Protection Information Notice.')}
                           </span>
                         </label>
 
@@ -1395,11 +1407,11 @@ This Information Notice enters into force on the date it is published on the web
                         >
                           {isSubmitting
                             ? isPaymentEnabled
-                              ? 'Redirecting to Payment...'
-                              : 'Completing Reservation...'
+                              ? t('Redirecting to Payment...')
+                              : t('Completing Reservation...')
                             : isPaymentEnabled
-                              ? 'Pay & Complete Reservation'
-                              : 'Complete Reservation'}
+                              ? t('Pay & Complete Reservation')
+                              : t('Complete Reservation')}
                         </button>
 
                         {generatedTicket && (
@@ -1476,7 +1488,7 @@ This Information Notice enters into force on the date it is published on the web
                   English
                 </button>
               </div>
-              <span className="text-[11px] text-white/50">Swipe to switch language</span>
+              <span className="text-[11px] text-white/50">{t('Swipe to switch language')}</span>
             </div>
             <div className="max-h-[70vh] overflow-y-auto px-5 py-4">
               <pre className="whitespace-pre-wrap text-left text-xs leading-relaxed text-white/80">

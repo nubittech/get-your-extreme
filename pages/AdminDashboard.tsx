@@ -9,6 +9,8 @@ import { ExperienceCategory, EXPERIENCE_CATEGORY_LABELS } from '../data/experien
 import { useAuth } from '../context/AuthContext';
 import { listRegisteredUsers, RegisteredUser } from '../services/users';
 import { fetchQrCode, upsertQrCode } from '../services/qr';
+import { translateEventContent } from '../services/eventTranslation';
+import { EventTranslations } from '../types/event';
 
 const PUBLISHED_CATEGORY_LABELS: Record<ExperienceCategory, string> = {
   SUP: 'Su',
@@ -289,10 +291,18 @@ const AdminDashboard: React.FC = () => {
         details,
         serviceStops
       };
+      let translations: EventTranslations = {};
+      let translationError = '';
+      try {
+        translations = await translateEventContent({ title, summary, details, serviceStops });
+      } catch (error) {
+        translationError = error instanceof Error ? error.message : 'AI translation failed.';
+      }
 
       if (editingEventId) {
         const updated = await updateEvent(editingEventId, {
           ...basePayload,
+          translations,
           date: targetDates[0]
         });
         setEvents((current) =>
@@ -306,6 +316,7 @@ const AdminDashboard: React.FC = () => {
         for (const date of targetDates) {
           const created = await createEvent({
             ...basePayload,
+            translations,
             date
           });
           createdEvents.push(created);
@@ -332,6 +343,9 @@ const AdminDashboard: React.FC = () => {
       setSelectedEventDates([]);
       setDatePickerMonth(getCurrentMonth());
       setIsDatePickerOpen(false);
+      if (translationError) {
+        alert(`Etkinlik kaydedildi; ancak diğer dillere çeviri oluşturulamadı.\n\n${translationError}`);
+      }
     } catch (error) {
       const message = error instanceof Error ? `\n\n${error.message}` : '';
       alert(
@@ -1049,6 +1063,7 @@ const AdminDashboard: React.FC = () => {
                 </label>
                 <label className="block text-xs font-bold text-slate-600 dark:text-white/70">
                   Title
+                  <span className="mt-1 block text-[11px] font-normal text-slate-500 dark:text-white/55">Etkinlik metnini Türkçe girin; site İngilizce, Ukraynaca ve Rusçaya otomatik çevirecek.</span>
                   <input
                     type="text"
                     name="title"
