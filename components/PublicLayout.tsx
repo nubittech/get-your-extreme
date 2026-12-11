@@ -31,14 +31,14 @@ const PublicLayout: React.FC = () => {
           </Link>
 
           {/* Desktop Nav */}
-          <div className="hidden md:flex flex-1 justify-end gap-8 items-center pr-4 lg:pr-8 xl:pr-12 pointer-events-auto">
-            <nav className="flex items-center gap-8">
-              <Link to="/" className={`text-sm font-semibold drop-shadow transition-colors ${isActive('/') ? '' : 'text-white/85 hover:text-white'}`} style={isActive('/') ? { color: theme.accent } : undefined}>{t('Home')}</Link>
-              <Link to="/routes" className={`text-sm font-semibold drop-shadow transition-colors ${isActive('/routes') ? '' : 'text-white/85 hover:text-white'}`} style={isActive('/routes') ? { color: theme.accent } : undefined}>{t('Routes')}</Link>
-              <Link to="/gallery" className={`text-sm font-semibold drop-shadow transition-colors ${isActive('/gallery') ? '' : 'text-white/85 hover:text-white'}`} style={isActive('/gallery') ? { color: theme.accent } : undefined}>{t('Gallery')}</Link>
-              <Link to="/shop" className={`text-sm font-semibold drop-shadow transition-colors ${isActive('/shop') ? '' : 'text-white/85 hover:text-white'}`} style={isActive('/shop') ? { color: theme.accent } : undefined}>{t('Shop')}</Link>
+          <div className="hidden xl:flex flex-1 justify-end gap-5 items-center pr-4 xl:pr-8 pointer-events-auto">
+            <nav className="flex items-center gap-3 lg:gap-5">
+              <Link to="/" className={`min-h-11 px-2 inline-flex items-center text-base font-semibold drop-shadow transition-colors ${isActive('/') ? '' : 'text-white/85 hover:text-white'}`} style={isActive('/') ? { color: '#f28a35' } : undefined}>{t('Home')}</Link>
+              <Link to="/routes" className={`min-h-11 px-2 inline-flex items-center text-base font-semibold drop-shadow transition-colors ${isActive('/routes') ? '' : 'text-white/85 hover:text-white'}`} style={isActive('/routes') ? { color: '#f28a35' } : undefined}>{t('Routes')}</Link>
+              <Link to="/gallery" className={`min-h-11 px-2 inline-flex items-center text-base font-semibold drop-shadow transition-colors ${isActive('/gallery') ? '' : 'text-white/85 hover:text-white'}`} style={isActive('/gallery') ? { color: '#f28a35' } : undefined}>{t('Gallery')}</Link>
+              <Link to="/shop" className={`min-h-11 px-2 inline-flex items-center text-base font-semibold drop-shadow transition-colors ${isActive('/shop') ? '' : 'text-white/85 hover:text-white'}`} style={isActive('/shop') ? { color: '#f28a35' } : undefined}>{t('Shop')}</Link>
               {profile?.role === 'admin' && (
-                <Link to="/admin" className={`text-sm font-semibold drop-shadow transition-colors ${isActive('/admin') ? '' : 'text-white/85 hover:text-white'}`} style={isActive('/admin') ? { color: theme.accent } : undefined}>{t('Admin')}</Link>
+                <Link to="/admin" className={`min-h-11 px-2 inline-flex items-center text-base font-semibold drop-shadow transition-colors ${isActive('/admin') ? '' : 'text-white/85 hover:text-white'}`} style={isActive('/admin') ? { color: '#f28a35' } : undefined}>{t('Admin')}</Link>
               )}
             </nav>
             {user ? (
@@ -49,7 +49,7 @@ const PublicLayout: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => signOut()}
-                  className="rounded-lg border border-white/20 bg-black/35 px-3 py-2 text-xs font-bold text-white hover:bg-black/45"
+                  className="min-h-11 rounded-lg border border-white/20 bg-[#142236]/85 px-4 py-2 text-sm font-bold text-white transition-colors hover:bg-[#1d3149]"
                 >
                   {t('Sign Out')}
                 </button>
@@ -58,22 +58,23 @@ const PublicLayout: React.FC = () => {
               <button
                 type="button"
                 onClick={() => openAuthModal('signin')}
-                className="rounded-lg border border-white/20 bg-black/35 px-3 py-2 text-xs font-bold text-white hover:bg-black/45"
+                className="min-h-11 rounded-lg border border-white/20 bg-[#142236]/85 px-4 py-2 text-sm font-bold text-white transition-colors hover:bg-[#1d3149]"
               >
                 {t('Sign In')}
               </button>
             )}
             <a
               href="/#booking-form"
-              className="flex min-w-[160px] items-center justify-center rounded-lg h-10 px-5 text-white text-sm font-bold shadow-lg hover:brightness-110 transition-all"
-              style={{ backgroundColor: theme.accent }}
+              className="flex min-h-12 min-w-[176px] items-center justify-center rounded-xl border border-white/15 px-5 py-2.5 text-white text-base font-bold shadow-lg transition-all hover:-translate-y-0.5 hover:brightness-110"
+              style={{ backgroundColor: '#e87924' }}
             >
               {t('Reservation Form')}
             </a>
-            <div className="flex items-center gap-1 rounded-lg border border-white/20 bg-black/35 p-1" role="group" aria-label={t('Choose language')}>
+            <div className="flex items-center gap-1.5 rounded-xl border border-white/20 bg-[#142236]/85 p-1.5 shadow-lg backdrop-blur" role="group" aria-label={t('Choose language')}>
               {languageOptions.map((option) => (
                 <button key={option.code} type="button" onClick={() => setLanguage(option.code)} aria-pressed={language === option.code}
-                  className={`min-w-9 rounded-md px-2 py-1.5 text-[11px] font-bold transition-colors ${language === option.code ? 'bg-white text-slate-900' : 'text-white/80 hover:text-white'}`}>
+                  className={`min-h-10 min-w-12 rounded-lg px-3 text-sm font-extrabold transition-all ${language === option.code ? 'text-white shadow-md' : 'text-white/75 hover:bg-white/10 hover:text-white'}`}
+                  style={language === option.code ? { backgroundColor: '#e87924' } : undefined}>
                   {option.label}
                 </button>
               ))}
@@ -81,11 +82,12 @@ const PublicLayout: React.FC = () => {
           </div>
 
           {/* Mobile Menu Button */}
-          <div className="md:hidden mt-1 ml-auto flex items-center gap-2 text-white pointer-events-auto">
-            <div className="flex items-center gap-0.5 rounded-lg border border-white/20 bg-black/40 p-1" role="group" aria-label={t('Choose language')}>
+          <div className="xl:hidden mt-1 ml-auto flex items-center gap-2 text-white pointer-events-auto">
+            <div className="flex items-center gap-0.5 rounded-xl border border-white/20 bg-[#142236]/90 p-1 shadow-lg" role="group" aria-label={t('Choose language')}>
               {languageOptions.map((option) => (
                 <button key={option.code} type="button" onClick={() => setLanguage(option.code)} aria-pressed={language === option.code}
-                  className={`rounded px-1.5 py-1 text-[10px] font-bold ${language === option.code ? 'bg-white text-slate-900' : 'text-white/85'}`}>
+                  className={`min-h-9 min-w-9 rounded-lg px-1.5 text-[11px] font-extrabold ${language === option.code ? 'text-white' : 'text-white/85'}`}
+                  style={language === option.code ? { backgroundColor: '#e87924' } : undefined}>
                   {option.label}
                 </button>
               ))}
@@ -98,13 +100,13 @@ const PublicLayout: React.FC = () => {
 
         {/* Mobile Nav */}
         {isMenuOpen && (
-           <div className="md:hidden absolute top-full left-0 w-full bg-[#101a22]/90 backdrop-blur-sm p-4 flex flex-col gap-4 shadow-xl pointer-events-auto">
-              <Link to="/" onClick={() => setIsMenuOpen(false)} className={`text-sm font-medium ${isActive('/') ? '' : 'text-white/85'}`} style={isActive('/') ? { color: theme.accent } : undefined}>{t('Home')}</Link>
-              <Link to="/routes" onClick={() => setIsMenuOpen(false)} className={`text-sm font-medium ${isActive('/routes') ? '' : 'text-white/85'}`} style={isActive('/routes') ? { color: theme.accent } : undefined}>{t('Routes')}</Link>
-              <Link to="/gallery" onClick={() => setIsMenuOpen(false)} className={`text-sm font-medium ${isActive('/gallery') ? '' : 'text-white/85'}`} style={isActive('/gallery') ? { color: theme.accent } : undefined}>{t('Gallery')}</Link>
-              <Link to="/shop" onClick={() => setIsMenuOpen(false)} className={`text-sm font-medium ${isActive('/shop') ? '' : 'text-white/85'}`} style={isActive('/shop') ? { color: theme.accent } : undefined}>{t('Shop')}</Link>
+           <div className="xl:hidden absolute top-full left-0 w-full bg-[#101a22]/95 backdrop-blur-sm p-4 flex flex-col gap-2 shadow-xl pointer-events-auto">
+              <Link to="/" onClick={() => setIsMenuOpen(false)} className={`min-h-11 flex items-center px-3 rounded-lg text-base font-semibold ${isActive('/') ? 'bg-white/10' : 'text-white/85'}`} style={isActive('/') ? { color: '#f28a35' } : undefined}>{t('Home')}</Link>
+              <Link to="/routes" onClick={() => setIsMenuOpen(false)} className={`min-h-11 flex items-center px-3 rounded-lg text-base font-semibold ${isActive('/routes') ? 'bg-white/10' : 'text-white/85'}`} style={isActive('/routes') ? { color: '#f28a35' } : undefined}>{t('Routes')}</Link>
+              <Link to="/gallery" onClick={() => setIsMenuOpen(false)} className={`min-h-11 flex items-center px-3 rounded-lg text-base font-semibold ${isActive('/gallery') ? 'bg-white/10' : 'text-white/85'}`} style={isActive('/gallery') ? { color: '#f28a35' } : undefined}>{t('Gallery')}</Link>
+              <Link to="/shop" onClick={() => setIsMenuOpen(false)} className={`min-h-11 flex items-center px-3 rounded-lg text-base font-semibold ${isActive('/shop') ? 'bg-white/10' : 'text-white/85'}`} style={isActive('/shop') ? { color: '#f28a35' } : undefined}>{t('Shop')}</Link>
               {profile?.role === 'admin' && (
-                <Link to="/admin" onClick={() => setIsMenuOpen(false)} className={`text-sm font-medium ${isActive('/admin') ? '' : 'text-white/85'}`} style={isActive('/admin') ? { color: theme.accent } : undefined}>{t('Admin')}</Link>
+                <Link to="/admin" onClick={() => setIsMenuOpen(false)} className={`min-h-11 flex items-center px-3 rounded-lg text-base font-semibold ${isActive('/admin') ? 'bg-white/10' : 'text-white/85'}`} style={isActive('/admin') ? { color: '#f28a35' } : undefined}>{t('Admin')}</Link>
               )}
               {!user ? (
                 <button

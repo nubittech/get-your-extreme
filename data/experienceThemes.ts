@@ -28,8 +28,8 @@ export const EXPERIENCE_THEMES: Record<ExperienceCategory, ExperienceTheme> = {
   SUP: {
     key: 'SUP',
     label: EXPERIENCE_CATEGORY_LABELS.SUP,
-    accent: '#1183d4',
-    accentSoft: '#d7ecfb',
+    accent: '#276749',
+    accentSoft: '#dcebe3',
     headerGradient: 'linear-gradient(90deg, #0f2230 0%, #0c1b27 100%)',
     heroImage: MEDIA_ASSETS.supHero,
     heroVideo: MEDIA_ASSETS.supHeroVideo,
@@ -44,8 +44,8 @@ export const EXPERIENCE_THEMES: Record<ExperienceCategory, ExperienceTheme> = {
   BIKE: {
     key: 'BIKE',
     label: EXPERIENCE_CATEGORY_LABELS.BIKE,
-    accent: '#d97706',
-    accentSoft: '#fff0d9',
+    accent: '#e87924',
+    accentSoft: '#fff0df',
     headerGradient: 'linear-gradient(90deg, #2c1c06 0%, #1f1404 100%)',
     heroImage: MEDIA_ASSETS.bikeHero,
     heroVideo: MEDIA_ASSETS.bikeHeroVideo,
@@ -60,8 +60,8 @@ export const EXPERIENCE_THEMES: Record<ExperienceCategory, ExperienceTheme> = {
   SKI: {
     key: 'SKI',
     label: EXPERIENCE_CATEGORY_LABELS.SKI,
-    accent: '#0ea5a4',
-    accentSoft: '#daf6f4',
+    accent: '#243b5a',
+    accentSoft: '#e0e7f0',
     headerGradient: 'linear-gradient(90deg, #052628 0%, #041d1f 100%)',
     heroImage:
       'https://images.unsplash.com/photo-1488441770602-aed21fc49bd5?q=80&w=1974&auto=format&fit=crop',

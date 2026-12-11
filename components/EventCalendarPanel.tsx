@@ -917,7 +917,7 @@ This Information Notice enters into force on the date it is published on the web
               <button
                 type="button"
                 onClick={goToPreviousMonth}
-                className="rounded-md border border-slate-300 dark:border-white/15 px-3 py-1.5 text-sm font-bold text-slate-700 dark:text-white"
+                className="min-h-11 rounded-lg border border-slate-300 dark:border-white/15 px-4 py-2 text-sm font-extrabold text-slate-700 dark:text-white transition-colors hover:bg-[#276749]/10"
               >
                 {t('Prev')}
               </button>
@@ -927,7 +927,7 @@ This Information Notice enters into force on the date it is published on the web
               <button
                 type="button"
                 onClick={goToNextMonth}
-                className="rounded-md border border-slate-300 dark:border-white/15 px-3 py-1.5 text-sm font-bold text-slate-700 dark:text-white"
+                className="min-h-11 rounded-lg border border-slate-300 dark:border-white/15 px-4 py-2 text-sm font-extrabold text-slate-700 dark:text-white transition-colors hover:bg-[#276749]/10"
               >
                 {t('Next')}
               </button>
@@ -943,7 +943,7 @@ This Information Notice enters into force on the date it is published on the web
 
             <div className="grid grid-cols-7 gap-2">
               {Array.from({ length: leadingEmptyCells }).map((_, idx) => (
-                <div key={`empty-${idx}`} className={`${embedded ? 'h-9 md:h-10' : 'h-12 md:h-14'} rounded-md bg-transparent`}></div>
+                  <div key={`empty-${idx}`} className={`${embedded ? 'h-10 md:h-11' : 'h-14 md:h-16'} rounded-lg bg-transparent`}></div>
               ))}
 
               {Array.from({ length: daysInMonth }).map((_, idx) => {
@@ -963,7 +963,7 @@ This Information Notice enters into force on the date it is published on the web
                       }
                     }}
                     disabled={isPastDate}
-                    className={`${embedded ? 'h-9 md:h-10' : 'h-12 md:h-14'} rounded-md border text-sm font-bold relative ${
+                    className={`${embedded ? 'h-10 md:h-11' : 'h-14 md:h-16'} rounded-lg border text-sm md:text-base font-extrabold relative transition-all hover:-translate-y-0.5 hover:shadow-md ${
                       embedded ? 'text-white' : ''
                     } ${isPastDate ? 'opacity-45 cursor-not-allowed' : ''}`}
                     style={
@@ -1003,7 +1003,7 @@ This Information Notice enters into force on the date it is published on the web
                 <h3 className="text-xl font-black text-slate-900 dark:text-white">
                   {formatISODateLabel(activeDate, locale)}
                 </h3>
-                <p className="text-sm mt-1" style={{ color: theme.accent }}>
+                <p className="text-sm mt-1" style={{ color: '#f28a35' }}>
                   {t('{activity} schedule', { activity: t(theme.label) })}
                 </p>
               </div>
@@ -1100,8 +1100,8 @@ This Information Notice enters into force on the date it is published on the web
                           <button
                             type="button"
                             onClick={() => setSelectedEventId(event.id)}
-                            className="rounded-lg border px-3 py-1.5 text-xs font-bold transition-all hover:-translate-y-0.5"
-                            style={{ borderColor: theme.accent, color: theme.accent }}
+                            className="min-h-11 rounded-lg border-2 px-4 py-2 text-sm font-extrabold text-white transition-all hover:-translate-y-0.5 hover:shadow-md"
+                            style={{ borderColor: theme.accent, backgroundColor: theme.accent }}
                           >
                             View Details
                           </button>
@@ -1134,7 +1134,7 @@ This Information Notice enters into force on the date it is published on the web
                             href="https://wa.me/905425550000"
                             target="_blank"
                             rel="noreferrer"
-                            className="mt-3 inline-flex rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-3 py-2 text-sm font-semibold text-emerald-600 dark:text-emerald-300 hover:bg-emerald-500/15"
+                            className="mt-3 inline-flex min-h-12 items-center rounded-xl border border-[#276749]/35 bg-[#276749]/10 px-5 py-3 text-base font-bold text-[#276749] transition-colors hover:bg-[#276749]/15 dark:text-emerald-300"
                           >
                             {t('For current service status and details, contact us on WhatsApp.')}
                           </a>
@@ -1178,7 +1178,7 @@ This Information Notice enters into force on the date it is published on the web
                               <p className="text-[10px] font-bold uppercase tracking-wide text-slate-500 dark:text-white/45">
                                 Price
                               </p>
-                              <p className="mt-0.5 font-black" style={{ color: theme.accent }}>
+                              <p className="mt-0.5 font-black" style={{ color: '#f28a35' }}>
                                 EUR {selectedEvent.price}
                               </p>
                             </div>
@@ -1217,7 +1217,7 @@ This Information Notice enters into force on the date it is published on the web
                             href="https://wa.me/905425550000"
                             target="_blank"
                             rel="noreferrer"
-                            className="mt-3 inline-flex rounded-lg bg-emerald-600 px-4 py-2 text-sm font-bold text-white hover:bg-emerald-700"
+                            className="mt-3 inline-flex min-h-12 items-center rounded-xl bg-[#276749] px-5 py-3 text-base font-extrabold text-white shadow-md transition-all hover:-translate-y-0.5 hover:bg-[#1f543b]"
                           >
                             WhatsApp’tan bize ulaşın
                           </a>
@@ -1364,7 +1364,7 @@ This Information Notice enters into force on the date it is published on the web
                         <button
                           type="button"
                           onClick={() => setIsAgreementOpen(true)}
-                          className="w-full rounded-lg border border-slate-200/70 dark:border-white/10 px-3 py-2 text-xs font-semibold text-slate-700 dark:text-white/80 hover:border-slate-300"
+                          className="min-h-12 w-full rounded-xl border border-slate-200/70 dark:border-white/10 px-4 py-3 text-sm font-bold text-slate-700 dark:text-white/80 transition-colors hover:border-[#276749] hover:bg-[#276749]/10"
                         >
                           {t('Read Distance Sales & Service Agreement (KVKK)')}
                         </button>
@@ -1402,8 +1402,8 @@ This Information Notice enters into force on the date it is published on the web
                         <button
                           type="submit"
                           disabled={isSubmitting || !termsAccepted || !kvkkAccepted}
-                          className="w-full rounded-lg text-white font-bold py-2.5 disabled:opacity-60"
-                          style={{ backgroundColor: theme.accent }}
+                          className="min-h-14 w-full rounded-xl px-5 py-3 text-base text-white font-extrabold shadow-lg transition-all hover:-translate-y-0.5 hover:brightness-110 disabled:opacity-60 disabled:hover:translate-y-0"
+                          style={{ backgroundColor: '#e87924' }}
                         >
                           {isSubmitting
                             ? isPaymentEnabled
@@ -1423,7 +1423,7 @@ This Information Notice enters into force on the date it is published on the web
                               <button
                                 type="button"
                                 onClick={downloadTicketImage}
-                                className="w-full inline-flex items-center justify-center rounded-lg border font-bold py-2.5"
+                                className="min-h-12 w-full inline-flex items-center justify-center rounded-xl border-2 font-extrabold py-3 text-sm transition-colors hover:bg-[#276749]/10"
                                 style={{ borderColor: theme.accent, color: theme.accent }}
                               >
                                 Download QR Image
@@ -1431,7 +1431,7 @@ This Information Notice enters into force on the date it is published on the web
                               <button
                                 type="button"
                                 onClick={downloadTicketPdf}
-                                className="w-full inline-flex items-center justify-center rounded-lg border font-bold py-2.5"
+                                className="min-h-12 w-full inline-flex items-center justify-center rounded-xl border-2 font-extrabold py-3 text-sm transition-colors hover:bg-[#276749]/10"
                                 style={{ borderColor: theme.accent, color: theme.accent }}
                               >
                                 Download PDF
